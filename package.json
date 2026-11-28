@@ -4,6 +4,13 @@
   "description": "A monochrome theme for Nuxt UI, as a Nuxt layer.",
   "type": "module",
   "license": "MIT",
+  "author": "miguilim",
+  "homepage": "https://nuxt-ui-ink.miguilim.workers.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/miguilimzero/nuxt-ui-ink.git"
+  },
+  "bugs": "https://github.com/miguilimzero/nuxt-ui-ink/issues",
   "keywords": [
     "nuxt",
     "nuxt-ui",
