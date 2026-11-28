@@ -91,7 +91,7 @@ const points = [
           A monochrome theme for Nuxt UI
         </h1>
         <p class="mx-auto mt-5 max-w-xl text-lg text-pretty text-muted">
-          Ink restyles every Nuxt UI component, in light and dark. It is a Nuxt layer: one line in your config and one in your stylesheet.
+          A Nuxt layer that changes how Nuxt UI's components look: colors, shadows, radii and sizes, in light and dark.
         </p>
         <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
           <button
