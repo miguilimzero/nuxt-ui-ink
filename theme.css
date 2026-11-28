@@ -35,6 +35,7 @@
   --color-raised: var(--ink-raised);
   --color-stroke: var(--ink-stroke);
   --color-edge: var(--ink-edge);
+  --color-focus: var(--ink-focus);
 
   /* `rounded-card` and `rounded-dialog` sit between Nuxt UI's steps */
   --radius-card: calc(var(--ui-radius) * 2.5);
@@ -55,7 +56,7 @@
 
 /* Light */
 :root {
-  /* Buttons and fields 6px (md), menu rows 8px (lg), cards 10px, menus 12px (xl), dialogs 14px */
+  /* Buttons 6px (md), fields 7px, menu rows 8px (lg), cards 10px, menus 12px (xl), dialogs 14px */
   --ui-radius: 0.25rem;
 
   --ui-primary: #1f1f1f;
@@ -101,6 +102,8 @@
   --ink-track: rgb(0 0 0 / 0.12);
   /* What dims the page behind a dialog */
   --ink-scrim: rgb(0 0 0 / 0.16);
+  /* The ring around what the keyboard is on */
+  --ink-focus: rgb(0 96 226 / 0.7);
 
   /* A surface is drawn by its shadow: a half-pixel edge and a small drop, no border */
   --ink-shadow-card: 0 0 0 0.5px rgb(0 0 0 / 0.08), 0 1px 1px -1px rgb(0 0 0 / 0.1), 0 1px 2px 0 rgb(0 0 0 / 0.05);
@@ -160,6 +163,7 @@
   --ink-edge: rgb(255 255 255 / 0.22);
   --ink-track: rgb(255 255 255 / 0.16);
   --ink-scrim: rgb(0 0 0 / 0.5);
+  --ink-focus: rgb(77 141 255 / 0.8);
 
   --ink-shadow-card: 0 0 0 0.5px rgb(255 255 255 / 0.12), 0 1px 2px 0 rgb(0 0 0 / 0.4);
   --ink-shadow-card-hover: 0 0 0 0.5px rgb(255 255 255 / 0.2), 0 1px 2px 0 rgb(0 0 0 / 0.4);

@@ -150,7 +150,7 @@ describe('stylesheet', () => {
         missing.push(`rounded-${name}`)
       }
     }
-    for (const [, name] of config.matchAll(/\b(?:bg|ring|border|divide)-(page|stage|raised|stroke|edge)\b/g)) {
+    for (const [, name] of config.matchAll(/\b(?:bg|ring|border|divide|outline)-(page|stage|raised|stroke|edge|focus)\b/g)) {
       if (!css.includes(`--color-${name}:`)) {
         missing.push(name!)
       }

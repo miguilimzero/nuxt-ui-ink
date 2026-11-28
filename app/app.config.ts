@@ -17,12 +17,46 @@ const rowByState = 'data-highlighted:before:bg-elevated data-[state=open]:before
 
 /** A field at rest and hovered */
 const field = 'bg-default ring-0 shadow-card hover:shadow-card-hover disabled:shadow-card'
+const fieldBase = 'rounded-[7px] transition-[box-shadow,background-color]'
 const fieldSoft = 'bg-elevated hover:bg-accented focus:bg-accented has-focus:bg-accented'
 const fieldSubtle = 'ring-stroke'
 
 /** A focused field darkens its edge; it gets no ring and no halo */
 const focus = { color: 'primary' as const, variant: 'outline' as const, class: 'outline-0 focus-visible:outline-0 focus-visible:shadow-focus' }
 const focusWithin = { color: 'primary' as const, variant: 'outline' as const, class: 'outline-0 has-focus-visible:outline-0 has-focus-visible:shadow-focus' }
+
+/** Controls are set in 13px, one step under Nuxt UI's 14px (phones keep 16px in fields, so they do not zoom) */
+const small = 'text-[13px]/5'
+
+/** A field's text and icons at the two middle sizes, and the room its icons take */
+const fieldSizes = {
+  md: { leadingIcon: 'size-4', trailingIcon: 'size-4' },
+  lg: { leadingIcon: 'size-4', trailingIcon: 'size-4' }
+}
+const fieldText = [
+  { fixed: false, size: 'md' as const, class: 'md:text-[13px]/5' },
+  { fixed: false, size: 'lg' as const, class: 'md:text-[13px]/5' }
+]
+const fieldIcons = [
+  { leading: true, size: 'md' as const, class: 'ps-8' },
+  { trailing: true, size: 'md' as const, class: 'pe-8' },
+  { leading: true, size: 'lg' as const, class: 'ps-9' },
+  { trailing: true, size: 'lg' as const, class: 'pe-9' }
+]
+
+/** A field that opens a menu: its rows follow */
+const pickerSizes = {
+  md: { ...fieldSizes.md, item: small, itemLeadingIcon: 'size-4 my-0.5', itemTrailingIcon: 'size-4 my-0.5' },
+  lg: fieldSizes.lg
+}
+
+/** A menu row at the default size */
+// A 16px icon beside a 20px line sits in its middle
+const rowSizes = { md: { label: 'text-xs', item: small, itemLeadingIcon: 'size-4 my-0.5', itemTrailingIcon: 'size-4 my-0.5' } }
+
+/** The ring around what the keyboard is on */
+const ring = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus'
+const everyColor = ['primary', 'secondary', 'success', 'info', 'warning', 'error', 'neutral'] as const
 
 /** A tag inside a field */
 const tag = 'rounded-sm ring-0 bg-accented'
@@ -118,9 +152,19 @@ export default defineAppConfig({
 
     /* ── Elements ─────────────────────────────────────────────────────────────────────────────────────────── */
 
+    // Four pixels shorter than Nuxt UI's at every size: 20, 24, 28, 32 and 36 high
     button: {
       slots: {
         base: 'font-medium transition-[background-color,color,box-shadow,scale] active:scale-[0.98]'
+      },
+      variants: {
+        size: {
+          xs: { base: 'px-1.5 py-0.5 text-xs gap-1', leadingIcon: 'size-3.5', trailingIcon: 'size-3.5' },
+          sm: { base: 'px-2 py-1 text-xs gap-1', leadingIcon: 'size-3.5', trailingIcon: 'size-3.5' },
+          md: { base: `px-2.5 py-1 ${small} gap-1.5`, leadingIcon: 'size-4', trailingIcon: 'size-4' },
+          lg: { base: `px-3 py-1.5 ${small} gap-1.5`, leadingIcon: 'size-4', trailingIcon: 'size-4' },
+          xl: { base: 'px-3.5 py-2 text-sm gap-2', leadingIcon: 'size-5', trailingIcon: 'size-5' }
+        }
       },
       compoundVariants: [
         // A dark chip
@@ -130,13 +174,31 @@ export default defineAppConfig({
         { color: 'neutral', variant: 'soft', class: 'bg-elevated text-highlighted hover:bg-accented active:bg-accented' },
         { color: 'neutral', variant: 'subtle', class: 'bg-elevated text-highlighted ring-stroke hover:bg-accented' },
         // A muted label until hovered
-        { color: 'neutral', variant: 'ghost', class: 'text-toned hover:text-highlighted hover:bg-elevated active:bg-elevated' }
+        { color: 'neutral', variant: 'ghost', class: 'text-toned hover:text-highlighted hover:bg-elevated active:bg-elevated' },
+        { color: [...everyColor], class: ring },
+        // An icon alone makes a square of the same height
+        { size: 'xs', square: true, class: 'p-[3px]' },
+        { size: 'sm', square: true, class: 'p-[5px]' },
+        // Joined to a field, a button takes the field's height
+        { fieldGroup: ['horizontal', 'vertical'], size: 'xs', class: 'py-1' },
+        { fieldGroup: ['horizontal', 'vertical'], size: 'sm', class: 'py-1.5' },
+        { fieldGroup: ['horizontal', 'vertical'], size: 'md', class: 'py-1.5' },
+        { fieldGroup: ['horizontal', 'vertical'], size: 'lg', class: 'py-2' },
+        { fieldGroup: ['horizontal', 'vertical'], size: 'xl', class: 'py-2.5' },
+        { fieldGroup: ['horizontal', 'vertical'], size: 'md', square: true, class: 'p-2' }
       ]
     },
 
     badge: {
       slots: {
         base: 'rounded-sm font-medium'
+      },
+      variants: {
+        size: {
+          sm: { base: 'px-1 py-0.5 text-[10px]/3.5' },
+          md: { base: 'px-1.5 py-0.5 text-xs' },
+          lg: { base: 'px-2 py-0.5 text-[13px]/5' }
+        }
       },
       compoundVariants: [
         { color: 'neutral', variant: 'outline', class: 'bg-default text-toned ring-0 shadow-card' },
@@ -222,119 +284,127 @@ export default defineAppConfig({
 
     input: {
       slots: {
-        base: 'transition-[box-shadow,background-color]'
+        base: fieldBase
       },
       variants: {
+        size: fieldSizes,
         variant: { outline: field, soft: fieldSoft, subtle: fieldSubtle }
       },
-      compoundVariants: [focus]
+      compoundVariants: [focus, ...fieldText, ...fieldIcons]
     },
 
     textarea: {
       slots: {
-        base: 'transition-[box-shadow,background-color]'
+        base: fieldBase
       },
       variants: {
+        size: fieldSizes,
         variant: { outline: field, soft: fieldSoft, subtle: fieldSubtle }
       },
-      compoundVariants: [focus]
+      compoundVariants: [focus, ...fieldText, ...fieldIcons]
     },
 
     inputNumber: {
       slots: {
-        base: 'transition-[box-shadow,background-color]'
+        base: fieldBase
       },
       variants: {
         variant: { outline: field, soft: fieldSoft, subtle: fieldSubtle }
       },
-      compoundVariants: [focus]
+      compoundVariants: [focus, ...fieldText]
     },
 
     pinInput: {
       slots: {
-        base: 'transition-[box-shadow,background-color]'
+        base: fieldBase
       },
       variants: {
         variant: { outline: field, soft: fieldSoft, subtle: fieldSubtle }
       },
-      compoundVariants: [focus]
+      compoundVariants: [focus, ...fieldText]
     },
 
     inputTags: {
       slots: {
-        base: 'transition-[box-shadow,background-color]',
+        base: fieldBase,
         item: tag
       },
       variants: {
+        size: fieldSizes,
         variant: { outline: field, soft: fieldSoft, subtle: fieldSubtle }
       },
-      compoundVariants: [focusWithin]
+      compoundVariants: [focusWithin, ...fieldText, ...fieldIcons]
     },
 
     inputDate: {
       slots: {
-        base: 'transition-[box-shadow,background-color]'
+        base: fieldBase
       },
       variants: {
+        size: fieldSizes,
         variant: { outline: field, soft: fieldSoft, subtle: fieldSubtle }
       },
-      compoundVariants: [focusWithin]
+      compoundVariants: [focusWithin, ...fieldText, ...fieldIcons]
     },
 
     inputTime: {
       slots: {
-        base: 'transition-[box-shadow,background-color]'
+        base: fieldBase
       },
       variants: {
+        size: fieldSizes,
         variant: { outline: field, soft: fieldSoft, subtle: fieldSubtle }
       },
-      compoundVariants: [focusWithin]
+      compoundVariants: [focusWithin, ...fieldText, ...fieldIcons]
     },
 
     inputMenu: {
       slots: {
-        base: 'transition-[box-shadow,background-color]',
+        base: fieldBase,
         content: pop,
         item: row,
         separator: line,
         tagsItem: tag
       },
       variants: {
+        size: pickerSizes,
         variant: { outline: field, soft: fieldSoft, subtle: fieldSubtle }
       },
-      compoundVariants: [focusWithin]
+      compoundVariants: [focusWithin, ...fieldText, ...fieldIcons]
     },
 
     select: {
       slots: {
-        base: 'transition-[box-shadow,background-color]',
+        base: fieldBase,
         content: pop,
         item: row,
         separator: line
       },
       variants: {
+        size: pickerSizes,
         variant: { outline: `${field} hover:bg-default`, soft: fieldSoft, subtle: fieldSubtle }
       },
-      compoundVariants: [focus]
+      compoundVariants: [focus, ...fieldText, ...fieldIcons]
     },
 
     selectMenu: {
       slots: {
-        base: 'transition-[box-shadow,background-color]',
+        base: fieldBase,
         content: pop,
         item: row,
         separator: line,
         input: 'border-stroke'
       },
       variants: {
+        size: pickerSizes,
         variant: { outline: `${field} hover:bg-default`, soft: fieldSoft, subtle: fieldSubtle }
       },
-      compoundVariants: [focus]
+      compoundVariants: [focus, ...fieldText, ...fieldIcons]
     },
 
     checkbox: {
       slots: {
-        base: 'rounded-[4.5px] bg-default ring-edge'
+        base: `rounded-[4.5px] bg-default ring-edge ${ring}`
       },
       variants: {
         variant: {
@@ -359,7 +429,7 @@ export default defineAppConfig({
 
     radioGroup: {
       slots: {
-        base: 'bg-default ring-edge'
+        base: `bg-default ring-edge ${ring}`
       },
       variants: {
         variant: {
@@ -372,10 +442,19 @@ export default defineAppConfig({
       ]
     },
 
+    // 32 by 20 at the default size
     switch: {
       slots: {
-        base: 'data-[state=unchecked]:bg-(--ink-track)',
+        base: `data-[state=unchecked]:bg-(--ink-track) ${ring}`,
         thumb: 'shadow-knob'
+      },
+      variants: {
+        size: {
+          md: {
+            base: 'w-8',
+            thumb: 'group-active/switch:w-4.5 data-[state=checked]:translate-x-3 data-[state=checked]:group-active/switch:translate-x-2.5 data-[state=checked]:rtl:-translate-x-3 data-[state=checked]:rtl:group-active/switch:-translate-x-2.5'
+          }
+        }
       }
     },
 
@@ -455,18 +534,32 @@ export default defineAppConfig({
 
     /* ── Navigation ───────────────────────────────────────────────────────────────────────────────────────── */
 
-    // Pill tabs as a segmented control: a raised knob on a tinted track
+    // Pill tabs as a segmented control: a raised knob on a tinted track, 28px high at the default size
     tabs: {
+      slots: {
+        trigger: ring
+      },
+      variants: {
+        size: {
+          xs: { trigger: 'px-1.5 py-px text-xs gap-1', leadingIcon: 'size-3.5' },
+          sm: { trigger: 'px-2 py-0.5 text-xs gap-1', leadingIcon: 'size-3.5' },
+          md: { trigger: `px-2.5 py-0.5 ${small} gap-1.5`, leadingIcon: 'size-4' },
+          lg: { trigger: `px-3 py-1 ${small} gap-1.5`, leadingIcon: 'size-4' },
+          xl: { trigger: 'px-3 py-1.5 text-sm gap-2', leadingIcon: 'size-5' }
+        }
+      },
       compoundVariants: [
         {
           color: ['primary', 'neutral'],
           variant: 'pill',
           class: {
-            list: 'bg-elevated',
+            list: 'bg-elevated p-0.5',
             indicator: 'bg-raised shadow-card',
             trigger: 'data-[state=active]:text-highlighted data-[state=inactive]:text-toned'
           }
-        }
+        },
+        { orientation: 'horizontal', variant: 'pill', class: { indicator: 'inset-y-0.5' } },
+        { orientation: 'vertical', variant: 'pill', class: { indicator: 'inset-x-0.5' } }
       ]
     },
 
@@ -512,11 +605,13 @@ export default defineAppConfig({
     dropdownMenu: {
       slots: {
         content: pop,
+        label: 'font-medium text-muted',
         item: 'before:rounded-lg',
         input: 'border-stroke',
         separator: line
       },
       variants: {
+        size: rowSizes,
         active: {
           false: { item: rowByState }
         }
@@ -526,10 +621,12 @@ export default defineAppConfig({
     contextMenu: {
       slots: {
         content: pop,
+        label: 'font-medium text-muted',
         item: 'before:rounded-lg',
         separator: line
       },
       variants: {
+        size: rowSizes,
         active: {
           false: { item: rowByState }
         }
@@ -552,7 +649,7 @@ export default defineAppConfig({
     modal: {
       slots: {
         content: 'divide-stroke',
-        title: 'font-medium'
+        title: 'text-[15px] font-medium'
       },
       variants: {
         fullscreen: {
