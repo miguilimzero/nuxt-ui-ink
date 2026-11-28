@@ -1,0 +1,42 @@
+{
+  "name": "nuxt-ui-ink",
+  "version": "0.1.0",
+  "description": "A monochrome theme for Nuxt UI, as a Nuxt layer.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": ["nuxt", "nuxt-ui", "nuxt-layer", "theme", "tailwindcss"],
+  "main": "./nuxt.config.ts",
+  "exports": {
+    ".": "./nuxt.config.ts",
+    "./theme.css": "./theme.css"
+  },
+  "files": [
+    "app",
+    "nuxt.config.ts",
+    "theme.css"
+  ],
+  "scripts": {
+    "dev": "nuxt dev playground --port 4310",
+    "build": "nuxt build playground",
+    "prepare:playground": "nuxt prepare playground",
+    "typecheck": "nuxt typecheck playground",
+    "test": "nuxt prepare playground && vitest run"
+  },
+  "dependencies": {
+    "@iconify-json/hugeicons": "^1.2.36"
+  },
+  "peerDependencies": {
+    "@nuxt/ui": "^4.13.0",
+    "nuxt": "^4.0.0",
+    "tailwindcss": "^4.0.0"
+  },
+  "devDependencies": {
+    "@internationalized/date": "^3.8.0",
+    "@nuxt/ui": "^4.13.0",
+    "nuxt": "^4.6.3",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.1",
+    "vue-tsc": "^3.3.13"
+  }
+}
