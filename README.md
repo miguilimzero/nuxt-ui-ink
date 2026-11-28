@@ -92,11 +92,12 @@ pnpm install
 pnpm dev        # playground on http://localhost:4310
 pnpm test
 pnpm typecheck
-pnpm build
+pnpm preview    # the production build, in the Workers runtime
+pnpm deploy     # build and publish the showcase to Cloudflare Workers
 ```
 
-The playground shows the components in groups. Each overlay also has a page where it is already open:
-`/open/modal`, `/open/toast`, `/open/dropdown` and so on.
+The playground is also the showcase site: a landing page, the components in groups under `/components`, and a page
+per overlay where it is already open (`/open/modal`, `/open/toast`, `/open/dropdown` and so on).
 
 `pnpm test` checks every component, slot and variant name in the overrides against the themes Nuxt UI generates, so a
 renamed slot in a new Nuxt UI version fails the test instead of silently styling nothing.
