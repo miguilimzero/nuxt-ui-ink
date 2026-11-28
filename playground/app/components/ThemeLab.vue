@@ -39,7 +39,7 @@ const on = ref(true)
       <div>
         <div class="flex justify-between text-sm">
           <p class="font-medium text-highlighted">
-            Radius
+            Corners
           </p>
           <p class="text-muted tabular-nums">
             {{ radius }}rem
@@ -50,7 +50,7 @@ const on = ref(true)
           :min="0"
           :max="RADII.length - 1"
           class="mt-3"
-          aria-label="Radius"
+          aria-label="Corners"
         />
       </div>
       <div>

@@ -162,7 +162,7 @@ const lines = [
 
       <section>
         <h2 class="font-medium text-highlighted">
-          Radius
+          Corners
         </h2>
         <div class="mt-4 grid grid-cols-3 gap-4 sm:grid-cols-6">
           <div

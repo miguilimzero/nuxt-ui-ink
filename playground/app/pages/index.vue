@@ -91,7 +91,7 @@ const points = [
           A monochrome theme for Nuxt UI
         </h1>
         <p class="mx-auto mt-5 max-w-xl text-lg text-pretty text-muted">
-          A Nuxt layer that changes how Nuxt UI's components look: colors, shadows, radii and sizes, in light and dark.
+          A Nuxt layer that changes how Nuxt UI's components look: colors, shadows, corners and sizes, in light and dark.
         </p>
         <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
           <button
@@ -454,7 +454,7 @@ const points = [
         Customize
       </h2>
       <p class="mt-2 mb-8 max-w-xl text-muted">
-        The accent, the radius and the page color are variables. Try them here, then copy the lines into your project.
+        The accent, the corners and the page color are variables. Try them here, then copy the lines into your project.
       </p>
       <ThemeLab />
     </UContainer>
