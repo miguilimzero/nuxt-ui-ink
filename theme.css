@@ -1,0 +1,247 @@
+/*
+ * nuxt-ui-ink
+ *
+ * Import after Tailwind and Nuxt UI:
+ *
+ *   @import "tailwindcss";
+ *   @import "@nuxt/ui";
+ *   @import "nuxt-ui-ink/theme.css";
+ *
+ * Every value below is a CSS variable, so a project overrides what it wants after the import.
+ */
+
+/* The component overrides live in the layer's app.config; their classes are picked up from here */
+@source "./app/app.config.ts";
+
+@theme static {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* The accent, used as Nuxt UI's `secondary` and `info` colors */
+  --color-azure-50: #f0f8fd;
+  --color-azure-100: #e0f0fa;
+  --color-azure-200: #bbe1f5;
+  --color-azure-300: #7fc8ec;
+  --color-azure-400: #3dabe0;
+  --color-azure-500: #1d93d2;
+  --color-azure-600: #1176b0;
+  --color-azure-700: #0f5e8e;
+  --color-azure-800: #114f75;
+  --color-azure-900: #144362;
+  --color-azure-950: #0d2b41;
+
+  /* Colors Nuxt UI has no token for: `bg-page`, `bg-stage`, `bg-raised`, `ring-stroke`, `ring-edge`… */
+  --color-page: var(--ink-page);
+  --color-stage: var(--ink-stage);
+  --color-raised: var(--ink-raised);
+  --color-stroke: var(--ink-stroke);
+  --color-edge: var(--ink-edge);
+
+  /* `rounded-card` and `rounded-dialog` sit between Nuxt UI's steps */
+  --radius-card: calc(var(--ui-radius) * 2.5);
+  --radius-dialog: calc(var(--ui-radius) * 3.5);
+
+  --shadow-card: var(--ink-shadow-card);
+  --shadow-card-hover: var(--ink-shadow-card-hover);
+  --shadow-focus: var(--ink-shadow-focus);
+  --shadow-lift: var(--ink-shadow-lift);
+  --shadow-pop: var(--ink-shadow-pop);
+  --shadow-dialog: var(--ink-shadow-dialog);
+  --shadow-knob: var(--ink-shadow-knob);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 140ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Light */
+:root {
+  /* Buttons and fields 6px (md), menu rows 8px (lg), cards 10px, menus 12px (xl), dialogs 14px */
+  --ui-radius: 0.25rem;
+
+  --ui-primary: #1f1f1f;
+
+  --ui-text-dimmed: #a3a3a3;
+  --ui-text-muted: #737373;
+  --ui-text-toned: #636363;
+  --ui-text: #1f1f1f;
+  --ui-text-highlighted: #0a0a0a;
+  --ui-text-inverted: #fcfcfc;
+
+  --ui-bg: #fff;
+  --ui-bg-muted: #fafafa;
+  /* The two tints are ink at a low opacity, so they show on the gray page as well as on a white card */
+  --ui-bg-elevated: rgb(0 0 0 / 0.04);
+  --ui-bg-accented: rgb(0 0 0 / 0.07);
+  --ui-bg-inverted: #18181b;
+
+  --ui-border: rgb(0 0 0 / 0.08);
+  --ui-border-muted: rgb(0 0 0 / 0.06);
+  --ui-border-accented: rgb(0 0 0 / 0.16);
+  --ui-border-inverted: #18181b;
+
+  /* Chart lines: ink first, then hues ordered so neighbors stay apart for color-blind readers */
+  --ui-chart-1: #1f1f1f;
+  --ui-chart-2: #1d93d2;
+  --ui-chart-3: #be123c;
+  --ui-chart-4: #c2710c;
+  --ui-chart-5: #8b5cf6;
+  --ui-chart-6: #0a8f67;
+
+  /* The page behind cards, and a well inside one */
+  --ink-page: #f5f5f5;
+  --ink-stage: #fafafa;
+  /* A surface on top of a tinted track: the knob of a segmented control */
+  --ink-raised: #fff;
+  /* A tint that hides what is under it: avatars that overlap */
+  --ink-solid: #f0f0f0;
+  /* Lines between things, and the firmer edge of a checkbox */
+  --ink-stroke: rgb(0 0 0 / 0.07);
+  --ink-edge: rgb(0 0 0 / 0.18);
+  /* A switch that is off */
+  --ink-track: rgb(0 0 0 / 0.12);
+  /* What dims the page behind a dialog */
+  --ink-scrim: rgb(0 0 0 / 0.16);
+
+  /* A surface is drawn by its shadow: a half-pixel edge and a small drop, no border */
+  --ink-shadow-card: 0 0 0 0.5px rgb(0 0 0 / 0.08), 0 1px 1px -1px rgb(0 0 0 / 0.1), 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --ink-shadow-card-hover: 0 0 0 0.5px rgb(0 0 0 / 0.13), 0 1px 1px -1px rgb(0 0 0 / 0.12), 0 1px 2px 0 rgb(0 0 0 / 0.06);
+  --ink-shadow-focus: 0 0 0 1px rgb(0 0 0 / 0.28), 0 1px 2px 0 rgb(0 0 0 / 0.06);
+  --ink-shadow-lift: 0 0 0 0.5px rgb(0 0 0 / 0.1), 0 2px 6px -1px rgb(0 0 0 / 0.08), 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --ink-shadow-pop: 0 0 0 0.5px rgb(0 0 0 / 0.1), 0 12px 32px -8px rgb(0 0 0 / 0.16);
+  --ink-shadow-dialog: 0 0 0 0.5px rgb(0 0 0 / 0.1), 0 24px 48px -12px rgb(0 0 0 / 0.22), 0 4px 12px -4px rgb(0 0 0 / 0.06);
+  --ink-shadow-knob: 0 1px 2px rgb(0 0 0 / 0.18), 0 0 0 0.5px rgb(0 0 0 / 0.04);
+
+  /* The optional gradient button (`btn-ink`) */
+  --ink-btn-top: #323137;
+  --ink-btn-bottom: #201e25;
+  --ink-btn-top-hover: #3c3b42;
+  --ink-btn-bottom-hover: #29272f;
+  --ink-btn-edge-1: #4b4951;
+  --ink-btn-edge-2: #31303a;
+  --ink-btn-edge-3: #18171b;
+  --ink-btn-ring: #0d0d0d;
+  --ink-btn-text: #fafafa;
+}
+
+/* Dark */
+.dark {
+  --ui-primary: #e8e8e8;
+
+  --ui-text-dimmed: #6b6b70;
+  --ui-text-muted: #8f8f93;
+  --ui-text-toned: #a6a6aa;
+  --ui-text: #e6e6e6;
+  --ui-text-highlighted: #f5f5f5;
+  --ui-text-inverted: #161618;
+
+  --ui-bg: #1c1c1e;
+  --ui-bg-muted: #202022;
+  --ui-bg-elevated: rgb(255 255 255 / 0.06);
+  --ui-bg-accented: rgb(255 255 255 / 0.1);
+  --ui-bg-inverted: #f4f4f5;
+
+  --ui-border: rgb(255 255 255 / 0.09);
+  --ui-border-muted: rgb(255 255 255 / 0.06);
+  --ui-border-accented: rgb(255 255 255 / 0.2);
+  --ui-border-inverted: #f4f4f5;
+
+  --ui-chart-1: #e8e8e8;
+  --ui-chart-2: #3dabe0;
+  --ui-chart-3: #fb7185;
+  --ui-chart-4: #fbbf24;
+  --ui-chart-5: #a78bfa;
+  --ui-chart-6: #34d399;
+
+  --ink-page: #111113;
+  --ink-stage: #161618;
+  --ink-raised: #2c2c2f;
+  --ink-solid: #2c2c2f;
+  --ink-stroke: rgb(255 255 255 / 0.08);
+  --ink-edge: rgb(255 255 255 / 0.22);
+  --ink-track: rgb(255 255 255 / 0.16);
+  --ink-scrim: rgb(0 0 0 / 0.5);
+
+  --ink-shadow-card: 0 0 0 0.5px rgb(255 255 255 / 0.12), 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --ink-shadow-card-hover: 0 0 0 0.5px rgb(255 255 255 / 0.2), 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --ink-shadow-focus: 0 0 0 1px rgb(255 255 255 / 0.3), 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --ink-shadow-lift: 0 0 0 0.5px rgb(255 255 255 / 0.16), 0 2px 6px rgb(0 0 0 / 0.4);
+  --ink-shadow-pop: 0 0 0 0.5px rgb(255 255 255 / 0.14), 0 12px 32px -8px rgb(0 0 0 / 0.6);
+  --ink-shadow-dialog: 0 0 0 0.5px rgb(255 255 255 / 0.14), 0 24px 48px -12px rgb(0 0 0 / 0.6);
+  --ink-shadow-knob: 0 1px 2px rgb(0 0 0 / 0.5);
+
+  --ink-btn-top: #f4f4f5;
+  --ink-btn-bottom: #e4e4e7;
+  --ink-btn-top-hover: #fff;
+  --ink-btn-bottom-hover: #ececef;
+  --ink-btn-edge-1: #fff;
+  --ink-btn-edge-2: #f0f0f2;
+  --ink-btn-edge-3: #d4d4d8;
+  --ink-btn-ring: rgb(0 0 0 / 0.6);
+  --ink-btn-text: #121213;
+}
+
+@layer base {
+  body {
+    background-color: var(--ink-page);
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    letter-spacing: -0.02em;
+  }
+}
+
+/* A gradient button with a beveled edge, for the one action a page is about: `<UButton class="btn-ink">` */
+@utility btn-ink {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--ink-btn-top), var(--ink-btn-bottom)) padding-box,
+    linear-gradient(var(--ink-btn-edge-1), var(--ink-btn-edge-2), var(--ink-btn-edge-3)) border-box;
+  box-shadow: 0 0 0 1px var(--ink-btn-ring), 0 2px 4px rgb(0 0 0 / 0.1);
+  color: var(--ink-btn-text);
+
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    background:
+      linear-gradient(var(--ink-btn-top-hover), var(--ink-btn-bottom-hover)) padding-box,
+      linear-gradient(var(--ink-btn-edge-1), var(--ink-btn-edge-2), var(--ink-btn-edge-3)) border-box;
+  }
+}
+
+/* An accent-colored glow, for behind a page hero */
+@utility hero-glow {
+  background-image:
+    radial-gradient(50% 70% at 50% 0%, color-mix(in oklab, var(--ui-color-secondary-500) 10%, transparent), transparent 70%);
+}
+
+/* A dotted grid that fades out, for behind a page hero */
+@utility dot-grid {
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--ui-text-muted) 22%, transparent) 1px, transparent 0);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black, transparent);
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui-border-accented) transparent;
+}
+
+/* People who ask for less motion get none */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
