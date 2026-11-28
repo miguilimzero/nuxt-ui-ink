@@ -1,0 +1,750 @@
+/*
+ * The theme's component overrides. A project that extends the layer can override any of it in its own app.config:
+ * Nuxt merges the two, the project's values last.
+ *
+ * Surfaces have no border here: their edge is the half-pixel line in their shadow (`shadow-card`, `shadow-pop`).
+ */
+
+/** What holds content: a card and its relatives */
+const surface = 'ring-0 shadow-card'
+
+/** What floats over the page: menus, popovers, toasts */
+const pop = 'bg-default ring-0 shadow-pop rounded-xl'
+
+/** A menu row lights up at the full tint; half of it would not show */
+const row = 'before:rounded-lg data-highlighted:not-data-disabled:before:bg-elevated'
+const rowByState = 'data-highlighted:before:bg-elevated data-[state=open]:before:bg-elevated'
+
+/** A field at rest and hovered */
+const field = 'bg-default ring-0 shadow-card hover:shadow-card-hover disabled:shadow-card'
+const fieldSoft = 'bg-elevated hover:bg-accented focus:bg-accented has-focus:bg-accented'
+const fieldSubtle = 'ring-stroke'
+
+/** A focused field darkens its edge; it gets no ring and no halo */
+const focus = { color: 'primary' as const, variant: 'outline' as const, class: 'outline-0 focus-visible:outline-0 focus-visible:shadow-focus' }
+const focusWithin = { color: 'primary' as const, variant: 'outline' as const, class: 'outline-0 has-focus-visible:outline-0 has-focus-visible:shadow-focus' }
+
+/** A tag inside a field */
+const tag = 'rounded-sm ring-0 bg-accented'
+
+/** A chosen option shown as a card or a table row: a quiet tint and a firmer edge */
+const chosen = 'has-data-[state=checked]:bg-muted has-data-[state=checked]:border-edge'
+
+/** What dims the page behind a dialog */
+const scrim = 'bg-(--ink-scrim)'
+
+/** The four ways a block can be drawn, for the components that share them */
+const blocks = {
+  outline: { root: surface },
+  soft: { root: 'bg-elevated' },
+  subtle: { root: 'bg-elevated ring-stroke' }
+}
+
+/** Thin lines inside a menu */
+const line = 'bg-(--ink-stroke)'
+
+export default defineAppConfig({
+  ui: {
+    colors: {
+      primary: 'neutral',
+      secondary: 'azure',
+      info: 'azure',
+      success: 'emerald',
+      warning: 'amber',
+      error: 'rose',
+      neutral: 'neutral'
+    },
+
+    // The theme's own shadows and radii replace Nuxt UI's when both are on an element
+    tv: {
+      twMergeConfig: {
+        extend: {
+          classGroups: {
+            shadow: [{ shadow: ['card', 'card-hover', 'focus', 'lift', 'pop', 'dialog', 'knob'] }],
+            rounded: [{ rounded: ['card', 'dialog'] }]
+          }
+        }
+      }
+    },
+
+    // Hugeicons (stroke rounded) for every icon the library renders on its own
+    icons: {
+      arrowDown: 'i-hugeicons-arrow-down-02',
+      arrowLeft: 'i-hugeicons-arrow-left-02',
+      arrowRight: 'i-hugeicons-arrow-right-02',
+      arrowUp: 'i-hugeicons-arrow-up-02',
+      caution: 'i-hugeicons-alert-circle',
+      check: 'i-hugeicons-tick-02',
+      chevronDoubleLeft: 'i-hugeicons-arrow-left-double',
+      chevronDoubleRight: 'i-hugeicons-arrow-right-double',
+      chevronDown: 'i-hugeicons-arrow-down-01',
+      chevronLeft: 'i-hugeicons-arrow-left-01',
+      chevronRight: 'i-hugeicons-arrow-right-01',
+      chevronUp: 'i-hugeicons-arrow-up-01',
+      close: 'i-hugeicons-cancel-01',
+      copy: 'i-hugeicons-copy-01',
+      copyCheck: 'i-hugeicons-checkmark-circle-02',
+      dark: 'i-hugeicons-moon-02',
+      drag: 'i-hugeicons-drag-drop-vertical',
+      edit: 'i-hugeicons-pencil-edit-01',
+      ellipsis: 'i-hugeicons-more-horizontal',
+      error: 'i-hugeicons-cancel-circle',
+      external: 'i-hugeicons-arrow-up-right-01',
+      eye: 'i-hugeicons-view',
+      eyeOff: 'i-hugeicons-view-off',
+      file: 'i-hugeicons-file-01',
+      folder: 'i-hugeicons-folder-01',
+      folderOpen: 'i-hugeicons-folder-open',
+      hash: 'i-hugeicons-grid',
+      info: 'i-hugeicons-information-circle',
+      light: 'i-hugeicons-sun-03',
+      loading: 'i-hugeicons-loading-03',
+      menu: 'i-hugeicons-menu-01',
+      minus: 'i-hugeicons-minus-sign',
+      panelClose: 'i-hugeicons-sidebar-left-01',
+      panelOpen: 'i-hugeicons-sidebar-left',
+      plus: 'i-hugeicons-plus-sign',
+      reload: 'i-hugeicons-refresh',
+      search: 'i-hugeicons-search-01',
+      star: 'i-hugeicons-star',
+      stop: 'i-hugeicons-stop',
+      success: 'i-hugeicons-checkmark-circle-02',
+      system: 'i-hugeicons-computer',
+      tip: 'i-hugeicons-idea-01',
+      trash: 'i-hugeicons-delete-02',
+      upload: 'i-hugeicons-upload-01',
+      warning: 'i-hugeicons-alert-02'
+    },
+
+    /* ── Elements ─────────────────────────────────────────────────────────────────────────────────────────── */
+
+    button: {
+      slots: {
+        base: 'font-medium transition-[background-color,color,box-shadow,scale] active:scale-[0.98]'
+      },
+      compoundVariants: [
+        // A dark chip
+        { color: 'primary', variant: 'solid', class: 'hover:bg-primary/90 active:bg-primary/90' },
+        // White, drawn by its shadow
+        { color: 'neutral', variant: 'outline', class: 'bg-default text-highlighted ring-0 shadow-card hover:bg-default hover:shadow-card-hover active:bg-default focus-visible:ring-0' },
+        { color: 'neutral', variant: 'soft', class: 'bg-elevated text-highlighted hover:bg-accented active:bg-accented' },
+        { color: 'neutral', variant: 'subtle', class: 'bg-elevated text-highlighted ring-stroke hover:bg-accented' },
+        // A muted label until hovered
+        { color: 'neutral', variant: 'ghost', class: 'text-toned hover:text-highlighted hover:bg-elevated active:bg-elevated' }
+      ]
+    },
+
+    badge: {
+      slots: {
+        base: 'rounded-sm font-medium'
+      },
+      compoundVariants: [
+        { color: 'neutral', variant: 'outline', class: 'bg-default text-toned ring-0 shadow-card' },
+        { color: 'neutral', variant: 'soft', class: 'bg-accented text-toned' },
+        { color: 'neutral', variant: 'subtle', class: 'bg-elevated text-toned ring-stroke' }
+      ]
+    },
+
+    kbd: {
+      compoundVariants: [
+        { color: 'neutral', variant: 'outline', class: 'bg-accented text-toned ring-0' },
+        { color: 'neutral', variant: 'subtle', class: 'bg-elevated text-toned ring-stroke' }
+      ]
+    },
+
+    card: {
+      slots: {
+        root: 'rounded-card',
+        header: 'p-4 sm:px-5',
+        body: 'p-4 sm:p-5',
+        footer: 'p-4 sm:px-5'
+      },
+      variants: {
+        variant: {
+          outline: { root: `${surface} divide-stroke` },
+          soft: { root: 'bg-elevated divide-stroke' },
+          subtle: { root: 'bg-elevated ring-stroke divide-stroke' }
+        }
+      }
+    },
+
+    alert: {
+      slots: {
+        root: 'rounded-card',
+        title: 'font-medium'
+      },
+      compoundVariants: [
+        { color: 'neutral', variant: 'outline', class: { root: surface } },
+        { color: 'neutral', variant: 'soft', class: { root: 'bg-elevated' } },
+        { color: 'neutral', variant: 'subtle', class: { root: 'bg-elevated ring-stroke' } }
+      ]
+    },
+
+    avatar: {
+      slots: {
+        root: 'bg-(--ink-solid)',
+        fallback: 'text-toned'
+      }
+    },
+
+    empty: {
+      slots: {
+        root: 'rounded-card'
+      },
+      variants: {
+        variant: blocks
+      }
+    },
+
+    skeleton: {
+      base: 'bg-accented'
+    },
+
+    progress: {
+      slots: {
+        base: 'bg-accented'
+      }
+    },
+
+    progressGroup: {
+      slots: {
+        base: 'bg-accented'
+      }
+    },
+
+    carousel: {
+      slots: {
+        dot: 'size-2 bg-(--ink-track) data-[state=active]:bg-inverted'
+      }
+    },
+
+    /* ── Forms ────────────────────────────────────────────────────────────────────────────────────────────── */
+
+    input: {
+      slots: {
+        base: 'transition-[box-shadow,background-color]'
+      },
+      variants: {
+        variant: { outline: field, soft: fieldSoft, subtle: fieldSubtle }
+      },
+      compoundVariants: [focus]
+    },
+
+    textarea: {
+      slots: {
+        base: 'transition-[box-shadow,background-color]'
+      },
+      variants: {
+        variant: { outline: field, soft: fieldSoft, subtle: fieldSubtle }
+      },
+      compoundVariants: [focus]
+    },
+
+    inputNumber: {
+      slots: {
+        base: 'transition-[box-shadow,background-color]'
+      },
+      variants: {
+        variant: { outline: field, soft: fieldSoft, subtle: fieldSubtle }
+      },
+      compoundVariants: [focus]
+    },
+
+    pinInput: {
+      slots: {
+        base: 'transition-[box-shadow,background-color]'
+      },
+      variants: {
+        variant: { outline: field, soft: fieldSoft, subtle: fieldSubtle }
+      },
+      compoundVariants: [focus]
+    },
+
+    inputTags: {
+      slots: {
+        base: 'transition-[box-shadow,background-color]',
+        item: tag
+      },
+      variants: {
+        variant: { outline: field, soft: fieldSoft, subtle: fieldSubtle }
+      },
+      compoundVariants: [focusWithin]
+    },
+
+    inputDate: {
+      slots: {
+        base: 'transition-[box-shadow,background-color]'
+      },
+      variants: {
+        variant: { outline: field, soft: fieldSoft, subtle: fieldSubtle }
+      },
+      compoundVariants: [focusWithin]
+    },
+
+    inputTime: {
+      slots: {
+        base: 'transition-[box-shadow,background-color]'
+      },
+      variants: {
+        variant: { outline: field, soft: fieldSoft, subtle: fieldSubtle }
+      },
+      compoundVariants: [focusWithin]
+    },
+
+    inputMenu: {
+      slots: {
+        base: 'transition-[box-shadow,background-color]',
+        content: pop,
+        item: row,
+        separator: line,
+        tagsItem: tag
+      },
+      variants: {
+        variant: { outline: field, soft: fieldSoft, subtle: fieldSubtle }
+      },
+      compoundVariants: [focusWithin]
+    },
+
+    select: {
+      slots: {
+        base: 'transition-[box-shadow,background-color]',
+        content: pop,
+        item: row,
+        separator: line
+      },
+      variants: {
+        variant: { outline: `${field} hover:bg-default`, soft: fieldSoft, subtle: fieldSubtle }
+      },
+      compoundVariants: [focus]
+    },
+
+    selectMenu: {
+      slots: {
+        base: 'transition-[box-shadow,background-color]',
+        content: pop,
+        item: row,
+        separator: line,
+        input: 'border-stroke'
+      },
+      variants: {
+        variant: { outline: `${field} hover:bg-default`, soft: fieldSoft, subtle: fieldSubtle }
+      },
+      compoundVariants: [focus]
+    },
+
+    checkbox: {
+      slots: {
+        base: 'rounded-[4.5px] bg-default ring-edge'
+      },
+      variants: {
+        variant: {
+          card: { root: 'rounded-card bg-default border-stroke shadow-card' }
+        }
+      },
+      compoundVariants: [
+        { color: 'primary', variant: 'card', class: { root: chosen } }
+      ]
+    },
+
+    checkboxGroup: {
+      variants: {
+        variant: {
+          table: { item: 'bg-default border-stroke' }
+        }
+      },
+      compoundVariants: [
+        { color: 'primary', variant: 'table', class: { item: chosen } }
+      ]
+    },
+
+    radioGroup: {
+      slots: {
+        base: 'bg-default ring-edge'
+      },
+      variants: {
+        variant: {
+          card: { item: 'rounded-card bg-default border-stroke shadow-card' },
+          table: { item: 'bg-default border-stroke' }
+        }
+      },
+      compoundVariants: [
+        { color: 'primary', variant: ['card', 'table'], class: { item: chosen } }
+      ]
+    },
+
+    switch: {
+      slots: {
+        base: 'data-[state=unchecked]:bg-(--ink-track)',
+        thumb: 'shadow-knob'
+      }
+    },
+
+    slider: {
+      slots: {
+        track: 'bg-(--ink-track)',
+        thumb: 'bg-white ring-0 shadow-knob'
+      }
+    },
+
+    fileUpload: {
+      slots: {
+        base: 'rounded-card border-accented',
+        file: 'rounded-lg'
+      }
+    },
+
+    listbox: {
+      slots: {
+        root: `rounded-card bg-default ${surface}`,
+        input: 'border-stroke',
+        item: row,
+        separator: line
+      }
+    },
+
+    colorPicker: {
+      slots: {
+        selectorThumb: 'shadow-knob',
+        trackThumb: 'shadow-knob'
+      }
+    },
+
+    /* ── Data ─────────────────────────────────────────────────────────────────────────────────────────────── */
+
+    table: {
+      slots: {
+        th: 'text-xs font-medium text-muted uppercase tracking-wide',
+        tbody: 'divide-stroke'
+      }
+    },
+
+    // A chart's readout is a small popover, not one of the dark hints below
+    chart: {
+      slots: {
+        tooltip: 'bg-raised text-default ring-0 shadow-pop rounded-lg gap-0.5 px-3 py-2'
+      }
+    },
+
+    accordion: {
+      slots: {
+        item: 'border-stroke',
+        trigger: 'text-highlighted'
+      }
+    },
+
+    timeline: {
+      slots: {
+        separator: 'bg-accented'
+      }
+    },
+
+    tree: {
+      slots: {
+        listWithChildren: 'border-stroke'
+      },
+      compoundVariants: [
+        { selected: false, disabled: false, class: { link: 'hover:before:bg-elevated' } }
+      ]
+    },
+
+    user: {
+      slots: {
+        name: 'font-medium text-highlighted'
+      }
+    },
+
+    /* ── Navigation ───────────────────────────────────────────────────────────────────────────────────────── */
+
+    // Pill tabs as a segmented control: a raised knob on a tinted track
+    tabs: {
+      compoundVariants: [
+        {
+          color: ['primary', 'neutral'],
+          variant: 'pill',
+          class: {
+            list: 'bg-elevated',
+            indicator: 'bg-raised shadow-card',
+            trigger: 'data-[state=active]:text-highlighted data-[state=inactive]:text-toned'
+          }
+        }
+      ]
+    },
+
+    navigationMenu: {
+      slots: {
+        viewport: 'ring-0 shadow-pop rounded-xl',
+        separator: line,
+        childLink: 'before:rounded-lg'
+      },
+      variants: {
+        active: {
+          false: {
+            childLink: 'hover:before:bg-elevated'
+          }
+        }
+      },
+      compoundVariants: [
+        { disabled: false, active: false, variant: 'pill', class: { link: 'hover:before:bg-elevated' } },
+        { disabled: false, variant: 'pill', highlight: false, active: false, orientation: 'horizontal', class: { link: 'data-[state=open]:before:bg-elevated' } }
+      ]
+    },
+
+    stepper: {
+      slots: {
+        separator: 'bg-accented'
+      }
+    },
+
+    header: {
+      slots: {
+        root: 'bg-page/75 backdrop-blur-xl border-b border-stroke'
+      }
+    },
+
+    footer: {
+      slots: {
+        root: 'border-t border-stroke'
+      }
+    },
+
+    /* ── Overlays ─────────────────────────────────────────────────────────────────────────────────────────── */
+
+    dropdownMenu: {
+      slots: {
+        content: pop,
+        item: 'before:rounded-lg',
+        input: 'border-stroke',
+        separator: line
+      },
+      variants: {
+        active: {
+          false: { item: rowByState }
+        }
+      }
+    },
+
+    contextMenu: {
+      slots: {
+        content: pop,
+        item: 'before:rounded-lg',
+        separator: line
+      },
+      variants: {
+        active: {
+          false: { item: rowByState }
+        }
+      }
+    },
+
+    popover: {
+      slots: {
+        content: pop
+      }
+    },
+
+    // The one dark surface: a hint reads as a label, not as a panel
+    tooltip: {
+      slots: {
+        content: 'bg-inverted/92 text-inverted ring-0 shadow-[0_4px_12px_-4px_rgb(0_0_0/0.24)] rounded-md backdrop-blur-sm'
+      }
+    },
+
+    modal: {
+      slots: {
+        content: 'divide-stroke',
+        title: 'font-medium'
+      },
+      variants: {
+        fullscreen: {
+          false: { content: 'rounded-dialog ring-0 shadow-dialog' }
+        },
+        overlay: {
+          true: { overlay: scrim }
+        }
+      }
+    },
+
+    slideover: {
+      slots: {
+        overlay: scrim,
+        content: 'divide-stroke sm:ring-0 sm:shadow-dialog',
+        title: 'font-medium'
+      }
+    },
+
+    drawer: {
+      slots: {
+        overlay: scrim,
+        content: 'ring-0 shadow-dialog',
+        title: 'font-medium'
+      }
+    },
+
+    toast: {
+      slots: {
+        root: 'ring-0 shadow-pop rounded-xl'
+      }
+    },
+
+    commandPalette: {
+      slots: {
+        root: 'divide-stroke',
+        item: row
+      }
+    },
+
+    /* ── Page building blocks ─────────────────────────────────────────────────────────────────────────────── */
+
+    pageCard: {
+      slots: {
+        root: 'rounded-card'
+      },
+      variants: {
+        variant: blocks
+      }
+    },
+
+    pageCTA: {
+      variants: {
+        variant: blocks
+      }
+    },
+
+    pageHeader: {
+      slots: {
+        root: 'border-stroke'
+      }
+    },
+
+    blogPost: {
+      slots: {
+        root: 'rounded-card'
+      },
+      variants: {
+        variant: blocks
+      }
+    },
+
+    pricingPlan: {
+      slots: {
+        root: 'rounded-card'
+      },
+      variants: {
+        variant: blocks
+      }
+    },
+
+    pricingTable: {
+      slots: {
+        item: 'rounded-card bg-default border-stroke shadow-card',
+        th: 'border-stroke',
+        td: 'border-stroke'
+      }
+    },
+
+    changelogVersion: {
+      slots: {
+        footer: 'border-stroke',
+        dot: 'ring-0 shadow-card'
+      }
+    },
+
+    /* ── Dashboard ────────────────────────────────────────────────────────────────────────────────────────── */
+
+    dashboardNavbar: {
+      slots: {
+        root: 'border-stroke'
+      }
+    },
+
+    dashboardToolbar: {
+      slots: {
+        root: 'border-stroke'
+      }
+    },
+
+    dashboardPanel: {
+      slots: {
+        root: 'lg:not-last:border-stroke'
+      }
+    },
+
+    sidebar: {
+      slots: {
+        inner: 'divide-stroke'
+      },
+      variants: {
+        variant: {
+          floating: { inner: 'rounded-xl ring-0 shadow-pop' }
+        }
+      }
+    },
+
+    /* ── Chat and editor ──────────────────────────────────────────────────────────────────────────────────── */
+
+    chatPrompt: {
+      slots: {
+        root: 'rounded-xl'
+      },
+      variants: {
+        variant: {
+          outline: { root: `bg-default ${surface}` },
+          soft: { root: 'bg-elevated' },
+          subtle: { root: 'bg-elevated ring-stroke' }
+        }
+      }
+    },
+
+    chatAttachment: {
+      variants: {
+        variant: {
+          card: { root: 'border-stroke shadow-card' }
+        }
+      }
+    },
+
+    chatTool: {
+      variants: {
+        variant: {
+          card: { root: `rounded-lg ${surface}` }
+        }
+      }
+    },
+
+    chatPalette: {
+      slots: {
+        prompt: 'border-stroke'
+      }
+    },
+
+    editorEmojiMenu: {
+      slots: {
+        content: pop,
+        item: 'before:rounded-lg',
+        separator: line
+      }
+    },
+
+    editorMentionMenu: {
+      slots: {
+        content: pop,
+        item: 'before:rounded-lg',
+        separator: line
+      }
+    },
+
+    editorSuggestionMenu: {
+      slots: {
+        content: pop,
+        item: 'before:rounded-lg',
+        separator: line
+      }
+    },
+
+    editorToolbar: {
+      slots: {
+        separator: line
+      }
+    }
+  }
+})
