@@ -3,7 +3,8 @@
 A theme for [Nuxt UI](https://ui.nuxt.com) 4, as a Nuxt layer. Monochrome, with one blue accent, in light and dark.
 
 Surfaces have no border: a card, a field or a menu is drawn by a half-pixel line and a small shadow. The primary
-button is a dark chip. A focused field darkens its edge instead of growing a ring.
+button is a dark chip. A focused field darkens its edge instead of growing a ring. Controls are a little smaller
+than Nuxt UI's.
 
 ## Install
 
@@ -40,6 +41,7 @@ Inter font. The stylesheet has to be imported from yours so Tailwind compiles bo
 | `bg-raised` | A surface on a tinted track, such as the knob of a segmented control. |
 | `ring-stroke`, `border-stroke`, `divide-stroke` | Lines between things. |
 | `ring-edge`, `border-edge` | A firmer line, as on a checkbox. |
+| `outline-focus` | The keyboard-focus ring. |
 | `shadow-card`, `shadow-card-hover` | A surface at rest and hovered. |
 | `shadow-focus` | A focused field. |
 | `shadow-lift` | A hovered card that links somewhere. |
@@ -83,7 +85,11 @@ export default defineAppConfig({
   and on white cards alike. Two of them stacked get darker, and they do not hide what is behind them. Use
   `bg-(--ink-solid)` where that matters.
 - The half-pixel lines are sharp on high-density screens and can look softer on a 1x display.
-- Component sizes are Nuxt UI's own. Only color, shape and shadow change.
+- Sizes keep Nuxt UI's names but are smaller. Buttons are 20, 24, 28, 32 and 36px high (`xs` to `xl`), four less
+  than Nuxt UI's, with 13px text at `md`. Fields keep their height (32px at `md`) and use 13px text on desktop; on
+  phones they stay at 16px so the browser does not zoom. A button joined to a field in a `UFieldGroup` takes the
+  field's height.
+- Keyboard focus shows as a blue ring (`--ink-focus`).
 
 ## Development
 
