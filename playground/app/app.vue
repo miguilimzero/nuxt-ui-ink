@@ -12,14 +12,41 @@ const groups = [
   { label: 'Dashboard', to: '/components/dashboard' },
   { label: 'Chat', to: '/components/chat' }
 ]
-const links = [
+const links = computed(() => [
   { label: 'Components', to: '/components', active: route.path.startsWith('/components') },
+  { label: 'Tokens', to: '/tokens' },
+  { label: 'Customize', to: '/#customize', active: false },
   { label: 'GitHub', to: repo, target: '_blank' }
-]
+])
 
-// The dashboard and the opened overlays fill the window themselves
-const bare = computed(() => route.path.startsWith('/open/') || route.path === '/components/dashboard')
+// The dashboard, the opened overlays and the comparison's canvas fill the window themselves
+const bare = computed(() => route.path.startsWith('/open/') || route.path.startsWith('/frame/') || route.path === '/components/dashboard')
 const gallery = computed(() => route.path.startsWith('/components'))
+
+// What the visitor picked in the customizer applies to the whole site
+const lab = useThemeLab()
+const appConfig = useAppConfig()
+watch(lab.accent, (accent) => {
+  appConfig.ui.colors.secondary = accent
+  appConfig.ui.colors.info = accent
+}, { immediate: true })
+useHead({
+  style: [{
+    key: 'theme-lab',
+    innerHTML: () => [
+      lab.radius.value !== 0.25 ? `:root{--ui-radius:${lab.radius.value}rem}` : '',
+      PAGES[lab.page.value] ? `:root:not(.dark){--ink-page:${PAGES[lab.page.value]}}` : ''
+    ].join('')
+  }]
+})
+
+// The demos of the page being read, for the sidebar
+const sections = ref<{ id: string, title: string }[]>([])
+function readSections() {
+  sections.value = [...document.querySelectorAll<HTMLElement>('[data-demo]')].map(element => ({ id: element.id, title: element.dataset.title ?? '' }))
+}
+onMounted(readSections)
+watch(() => route.path, () => nextTick(readSections), { flush: 'post' })
 
 useSeoMeta({
   titleTemplate: title => title ? `${title} · Ink for Nuxt UI` : 'Ink, a theme for Nuxt UI',
@@ -58,14 +85,43 @@ useSeoMeta({
       <UMain>
         <UContainer
           v-if="gallery"
-          class="py-6"
+          class="py-8 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-10"
         >
-          <UNavigationMenu
-            :items="groups"
-            class="-mx-2 mb-8 overflow-x-auto scrollbar-none"
-          />
-          <div class="space-y-10">
-            <NuxtPage />
+          <aside class="hidden lg:block">
+            <div class="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto scrollbar-none">
+              <p class="mb-2 px-2.5 text-xs font-medium text-muted uppercase tracking-wide">
+                Components
+              </p>
+              <UNavigationMenu
+                :items="groups"
+                orientation="vertical"
+              />
+              <template v-if="sections.length">
+                <p class="mt-6 mb-2 px-2.5 text-xs font-medium text-muted uppercase tracking-wide">
+                  On this page
+                </p>
+                <ul class="space-y-0.5">
+                  <li
+                    v-for="section in sections"
+                    :key="section.id"
+                  >
+                    <a
+                      :href="`#${section.id}`"
+                      class="block truncate rounded-md px-2.5 py-1 text-sm text-muted hover:text-highlighted"
+                    >{{ section.title }}</a>
+                  </li>
+                </ul>
+              </template>
+            </div>
+          </aside>
+          <div>
+            <UNavigationMenu
+              :items="groups"
+              class="-mx-2 mb-6 overflow-x-auto scrollbar-none lg:hidden"
+            />
+            <div class="space-y-10">
+              <NuxtPage />
+            </div>
           </div>
         </UContainer>
         <NuxtPage v-else />
@@ -79,11 +135,18 @@ useSeoMeta({
         </template>
         <template #right>
           <UButton
+            to="https://www.npmjs.com/package/nuxt-ui-ink"
+            target="_blank"
+            color="neutral"
+            variant="link"
+            label="npm"
+          />
+          <UButton
             :to="repo"
             target="_blank"
             color="neutral"
             variant="link"
-            label="Source on GitHub"
+            label="GitHub"
           />
         </template>
       </UFooter>

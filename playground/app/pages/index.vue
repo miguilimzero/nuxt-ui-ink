@@ -37,6 +37,7 @@ const orders = [
   { order: '#4818', customer: 'Dee Park', status: 'Paid', amount: '$799.00' }
 ]
 const statusColor = { Paid: 'success', Pending: 'warning', Refunded: 'neutral' } as const
+const keep = ref(true)
 const page = ref(1)
 const plan = ref('team')
 const plans = [
@@ -70,7 +71,7 @@ const points = [
   { title: 'Drawn by shadow', description: 'Cards, fields and menus have no border. A half-pixel line and a small shadow give them their edge.', icon: 'i-hugeicons-layers-01' },
   { title: 'Monochrome', description: 'The primary color is ink. One blue accent is kept for the few places that need it.', icon: 'i-hugeicons-paint-board' },
   { title: 'Light and dark', description: 'Both modes are set by hand, value by value.', icon: 'i-hugeicons-moon-02' },
-  { title: 'Still Nuxt UI', description: 'No new components and no changed sizes. Your own app.config still overrides anything.', icon: 'i-hugeicons-package' }
+  { title: 'Still Nuxt UI', description: 'No new components. Sizes keep their names and get a little smaller. Your own app.config still overrides anything.', icon: 'i-hugeicons-package' }
 ]
 </script>
 
@@ -115,7 +116,19 @@ const points = [
       </UContainer>
     </section>
 
+    <UContainer class="pt-10 sm:pt-14">
+      <CompareSlider class="mx-auto max-w-5xl" />
+    </UContainer>
+
     <UContainer class="py-10 sm:py-14">
+      <div class="mb-6">
+        <h2 class="text-2xl font-semibold text-highlighted">
+          Built from ordinary components
+        </h2>
+        <p class="mt-2 text-muted">
+          Each card below is plain Nuxt UI markup. Everything works: type, toggle, open the menus.
+        </p>
+      </div>
       <div class="gap-4 space-y-4 md:columns-2 xl:columns-3 [&>*]:break-inside-avoid">
         <!-- Sign in -->
         <UCard>
@@ -144,7 +157,7 @@ const points = [
               />
             </UFormField>
             <UCheckbox
-              default-value
+              v-model="keep"
               label="Keep me signed in"
             />
             <UButton
@@ -433,7 +446,20 @@ const points = [
       </UContainer>
     </section>
 
-    <UContainer class="py-12 sm:py-16">
+    <UContainer
+      id="customize"
+      class="scroll-mt-20 py-12 sm:py-16"
+    >
+      <h2 class="text-2xl font-semibold text-highlighted">
+        Customize
+      </h2>
+      <p class="mt-2 mb-8 max-w-xl text-muted">
+        The accent, the radius and the page color are variables. Try them here, then copy the lines into your project.
+      </p>
+      <ThemeLab />
+    </UContainer>
+
+    <UContainer class="border-t border-stroke py-12 sm:py-16">
       <div class="mx-auto max-w-2xl">
         <h2 class="text-2xl font-semibold text-highlighted">
           Install
@@ -459,6 +485,12 @@ const points = [
           <UButton
             to="/components"
             label="See the components"
+          />
+          <UButton
+            to="/tokens"
+            color="neutral"
+            variant="outline"
+            label="Tokens"
           />
           <UButton
             to="https://github.com/miguilimzero/nuxt-ui-ink#readme"
