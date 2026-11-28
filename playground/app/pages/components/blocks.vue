@@ -17,8 +17,8 @@ const posts = [
 
 <template>
   <UPageHero
-    title="A calm theme for Nuxt UI"
-    description="Ink buttons, neutral grays, one accent and soft shadows."
+    title="A hero for a page"
+    description="A headline, a title, a line under it and two links."
     headline="New"
     :links="[{ label: 'Get started' }, { label: 'Components', color: 'neutral', variant: 'outline' }]"
     :ui="{ container: 'py-12 sm:py-16 lg:py-16' }"
@@ -45,7 +45,7 @@ const posts = [
       icon="i-hugeicons-cpu"
       :title="variant"
       description="A card that links somewhere."
-      to="/page"
+      to="/components/blocks"
       class="w-56"
     />
   </Demo>
@@ -88,14 +88,14 @@ const posts = [
         v-for="post in posts"
         :key="post.title"
         v-bind="post"
-        to="/page"
+        to="/components/blocks"
       />
     </UBlogPosts>
     <UBlogPost
       v-bind="posts[0]"
       variant="subtle"
       orientation="horizontal"
-      to="/page"
+      to="/components/blocks"
       class="w-full max-w-3xl"
     />
   </Demo>
