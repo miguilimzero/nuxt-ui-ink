@@ -1,0 +1,18 @@
+version: 2
+updates:
+  # A new Nuxt UI release arrives as a pull request, and CI says whether the theme and the showcase still hold
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      nuxt-ui:
+        patterns: ['@nuxt/ui']
+      others:
+        patterns: ['*']
+        exclude-patterns: ['@nuxt/ui']
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
