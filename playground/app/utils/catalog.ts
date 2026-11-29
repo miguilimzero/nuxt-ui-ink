@@ -28,6 +28,8 @@ export const CATALOG: CatalogGroup[] = [
       { slug: 'separator', name: 'Separator' },
       { slug: 'carousel', name: 'Carousel' },
       { slug: 'collapsible', name: 'Collapsible' },
+      { slug: 'marquee', name: 'Marquee' },
+      { slug: 'link', name: 'Link' },
       { slug: 'user', name: 'User' }
     ]
   },
@@ -66,7 +68,9 @@ export const CATALOG: CatalogGroup[] = [
       { slug: 'timeline', name: 'Timeline' },
       { slug: 'tree', name: 'Tree' },
       { slug: 'stepper', name: 'Stepper' },
-      { slug: 'scroll-area', name: 'ScrollArea' }
+      { slug: 'chart', name: 'Chart', note: 'The first line is ink, then hues ordered so neighbors stay apart for color-blind readers.' },
+      { slug: 'scroll-area', name: 'ScrollArea' },
+      { slug: 'splitter', name: 'Splitter', note: 'The line between panels is drawn; Nuxt UI leaves it invisible.' }
     ]
   },
   {
@@ -77,6 +81,8 @@ export const CATALOG: CatalogGroup[] = [
       { slug: 'pagination', name: 'Pagination' },
       { slug: 'navigation-menu', name: 'NavigationMenu' },
       { slug: 'command-palette', name: 'CommandPalette' },
+      { slug: 'header', name: 'Header', note: 'A translucent bar over the page, with a hairline under it.' },
+      { slug: 'footer', name: 'Footer' },
       { slug: 'banner', name: 'Banner' }
     ]
   },
@@ -98,10 +104,16 @@ export const CATALOG: CatalogGroup[] = [
     items: [
       { slug: 'page-hero', name: 'PageHero' },
       { slug: 'page-header', name: 'PageHeader' },
+      { slug: 'page-section', name: 'PageSection' },
       { slug: 'page-card', name: 'PageCard' },
       { slug: 'page-feature', name: 'PageFeature' },
       { slug: 'page-cta', name: 'PageCTA' },
+      { slug: 'page-links', name: 'PageLinks' },
+      { slug: 'page-list', name: 'PageList' },
+      { slug: 'page-logos', name: 'PageLogos' },
       { slug: 'pricing-plan', name: 'PricingPlan' },
+      { slug: 'pricing-table', name: 'PricingTable' },
+      { slug: 'changelog-version', name: 'ChangelogVersion' },
       { slug: 'blog-post', name: 'BlogPost' },
       { slug: 'error', name: 'Error' }
     ]
@@ -110,10 +122,46 @@ export const CATALOG: CatalogGroup[] = [
     label: 'Chat',
     items: [
       { slug: 'chat-messages', name: 'ChatMessages' },
-      { slug: 'chat-prompt', name: 'ChatPrompt' }
+      { slug: 'chat-message', name: 'ChatMessage' },
+      { slug: 'chat-prompt', name: 'ChatPrompt' },
+      { slug: 'chat-palette', name: 'ChatPalette' },
+      { slug: 'chat-attachment', name: 'ChatAttachment' },
+      { slug: 'chat-tool', name: 'ChatTool' },
+      { slug: 'chat-reasoning', name: 'ChatReasoning' },
+      { slug: 'chat-shimmer', name: 'ChatShimmer' }
     ]
   }
 ]
+
+/**
+ * Nuxt UI components that have no page and appear in no demo, each with the reason. A test holds this list, the
+ * pages and the demos against Nuxt UI's own component list, so a new component cannot go unnoticed.
+ */
+export const NOT_SHOWN: Record<string, string> = {
+  'main': 'A height wrapper with no look of its own',
+  'page': 'A layout grid with no look of its own',
+  'page-body': 'A spacing wrapper with no look of its own',
+  'page-aside': 'A sticky wrapper with no look of its own',
+  'form': 'Validation only; FormField shows what it renders',
+  'toaster': 'Rendered by UApp; Toast shows it',
+  'sidebar': 'A full-height layout that needs its own window',
+  'dashboard-group': 'A full-window layout',
+  'dashboard-navbar': 'A full-window layout',
+  'dashboard-panel': 'A full-window layout',
+  'dashboard-resize-handle': 'A full-window layout',
+  'dashboard-search': 'A full-window layout',
+  'dashboard-search-button': 'A full-window layout',
+  'dashboard-sidebar': 'A full-window layout',
+  'dashboard-sidebar-collapse': 'A full-window layout',
+  'dashboard-sidebar-toggle': 'A full-window layout',
+  'dashboard-toolbar': 'A full-window layout',
+  'editor': 'Needs Tiptap, which the showcase does not install',
+  'editor-drag-handle': 'Needs Tiptap, which the showcase does not install',
+  'editor-emoji-menu': 'Needs Tiptap, which the showcase does not install',
+  'editor-mention-menu': 'Needs Tiptap, which the showcase does not install',
+  'editor-suggestion-menu': 'Needs Tiptap, which the showcase does not install',
+  'editor-toolbar': 'Needs Tiptap, which the showcase does not install'
+}
 
 export const COMPONENTS = CATALOG.flatMap(group => group.items.map(item => ({ ...item, group: group.label })))
 
