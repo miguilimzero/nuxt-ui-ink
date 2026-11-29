@@ -29,8 +29,8 @@ export default defineNuxtConfig({
 @import "nuxt-ui-ink/theme.css";
 ```
 
-The layer adds the Nuxt UI module, the component overrides, Hugeicons for the icons Nuxt UI renders itself, and the
-Inter font. The stylesheet has to be imported from yours so Tailwind compiles both together.
+The layer adds the Nuxt UI module, the component overrides, Solar icons for the icons Nuxt UI renders itself, and
+the Inter font. Use the same set in your own components with `i-solar-…-bold`. The stylesheet has to be imported from yours so Tailwind compiles both together.
 
 ## Classes
 
@@ -110,4 +110,5 @@ renamed slot in a new Nuxt UI version fails the test instead of silently styling
 
 ## License
 
-MIT
+MIT. The icons are [Solar](https://www.figma.com/community/file/1166831539721848736) by 480 Design, under CC BY 4.0,
+which asks for attribution: credit them somewhere in a product that ships these icons.
