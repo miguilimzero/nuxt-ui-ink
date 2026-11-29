@@ -105,8 +105,14 @@ The playground is also the showcase site. Each component has a demo in `playgrou
 `playground/app/utils/catalog.ts`, which the sidebar, the search and the component pages are built from. Overlays
 also have a page where they are already open (`/open/modal`, `/open/toast`, `/open/dropdown` and so on).
 
-`pnpm test` checks every component, slot and variant name in the overrides against the themes Nuxt UI generates, so a
-renamed slot in a new Nuxt UI version fails the test instead of silently styling nothing.
+Three checks keep the theme and the showcase in step with Nuxt UI, and CI runs them on every pull request,
+including the weekly ones Dependabot opens for new Nuxt UI releases:
+
+- `pnpm test` holds every component, slot and variant name in the overrides against the themes Nuxt UI generates, so
+  a renamed slot fails instead of silently styling nothing.
+- The same command holds the showcase against Nuxt UI's component list. A new component fails it until it has a
+  page, appears in a demo, or is listed under `NOT_SHOWN` in the catalog with a reason.
+- `pnpm check:pages`, after `pnpm build`, opens every page of the showcase and fails if one does not render.
 
 ## License
 
