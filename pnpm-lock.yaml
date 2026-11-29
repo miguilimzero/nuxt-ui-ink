@@ -8,9 +8,9 @@ importers:
 
   .:
     dependencies:
-      '@iconify-json/hugeicons':
-        specifier: ^1.2.36
-        version: 1.2.36
+      '@iconify-json/solar':
+        specifier: ^1.2.0
+        version: 1.2.17
     devDependencies:
       '@iconify-json/simple-icons':
         specifier: ^1.2.104
@@ -457,11 +457,11 @@ packages:
     peerDependencies:
       vue: '>=3.3.0'
 
-  '@iconify-json/hugeicons@1.2.36':
-    resolution: {integrity: sha512-AN5LVEmU7X/ynnA+HItRZq+YtFLtbjeFezRI3cPwpAuHerzi5WhwaH7ChoXakJqVLL/CvorDWl9rUFJBSG4nEA==}
-
   '@iconify-json/simple-icons@1.2.104':
     resolution: {integrity: sha512-WBozLa9oBsb6XuY+lnH7maIiYmabee0k276PvVVw+34oGAXNRnfJeilEOB4iQs2wFNU/8M/vQFVy66SHGJaDRw==}
+
+  '@iconify-json/solar@1.2.17':
+    resolution: {integrity: sha512-xCR6vOkEnSjNpCOfbMGZ9MVp56Qi700GAH6IK6g1SLtntPEk61rF213Ch314zi2T1cvOrhjxQLUGK/qG4O0AAw==}
 
   '@iconify/collections@1.0.770':
     resolution: {integrity: sha512-+sCpHxSI25IQlsZVBwK9VQz2o2vz6/vovbCoa3afLZGc0uLPdG4HqnWO1zNhVPAW+VwCx3OatRaCU4/gXiutfQ==}
@@ -4658,11 +4658,11 @@ snapshots:
       '@floating-ui/utils': 0.2.12
       vue: 3.5.46(typescript@6.0.3)
 
-  '@iconify-json/hugeicons@1.2.36':
+  '@iconify-json/simple-icons@1.2.104':
     dependencies:
       '@iconify/types': 2.0.0
 
-  '@iconify-json/simple-icons@1.2.104':
+  '@iconify-json/solar@1.2.17':
     dependencies:
       '@iconify/types': 2.0.0
 

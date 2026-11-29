@@ -38,7 +38,7 @@
     "preview": "nuxt build playground && wrangler dev --cwd playground --port 4310"
   },
   "dependencies": {
-    "@iconify-json/hugeicons": "^1.2.36"
+    "@iconify-json/solar": "^1.2.0"
   },
   "peerDependencies": {
     "@nuxt/ui": "^4.13.0",

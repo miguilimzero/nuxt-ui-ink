@@ -108,9 +108,9 @@ describe('component overrides', () => {
 
 describe('icons', () => {
   it('replaces every icon Nuxt UI renders on its own, with icons the set has', () => {
-    const { icons } = require('@iconify-json/hugeicons/icons.json') as { icons: Record<string, unknown> }
+    const { icons, aliases = {} } = require('@iconify-json/solar/icons.json') as { icons: Record<string, unknown>, aliases?: Record<string, unknown> }
     const names = Object.values(ui.icons as unknown as Record<string, string>)
-    expect(names.filter(name => !(name.replace('i-hugeicons-', '') in icons))).toEqual([])
+    expect(names.filter(name => !(name.replace('i-solar-', '') in icons) && !(name.replace('i-solar-', '') in aliases))).toEqual([])
 
     const defaults = readFileSync(`${root}playground/.nuxt/app.config.mjs`, 'utf8')
     const lucide = [...defaults.matchAll(/"([a-zA-Z]+)": "i-lucide-/g)].map(match => match[1]!)
@@ -158,7 +158,7 @@ describe('stylesheet', () => {
     expect(missing).toEqual([])
 
     // And the class merger is told about each, or Nuxt UI's own shadow or radius would stay beside it
-    const known = config.slice(config.indexOf('classGroups'), config.indexOf('// Hugeicons'))
+    const known = config.slice(config.indexOf('classGroups'), config.indexOf('// Solar'))
     const used = [...config.matchAll(/\b(?:shadow|rounded)-(card-hover|card|focus|lift|pop|dialog|knob)\b/g)].map(match => match[1]!)
     expect([...new Set(used)].filter(name => !known.includes(`'${name}'`))).toEqual([])
   })
