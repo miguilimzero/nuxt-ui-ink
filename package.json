@@ -35,7 +35,8 @@
     "typecheck": "nuxt typecheck playground",
     "test": "nuxt prepare playground && vitest run",
     "deploy": "nuxt build playground && wrangler deploy --cwd playground",
-    "preview": "nuxt build playground && wrangler dev --cwd playground --port 4310"
+    "preview": "nuxt build playground && wrangler dev --cwd playground --port 4310",
+    "check:pages": "node scripts/check-pages.mjs"
   },
   "dependencies": {
     "@iconify-json/solar": "^1.2.0"
@@ -49,11 +50,13 @@
     "@iconify-json/simple-icons": "^1.2.104",
     "@internationalized/date": "^3.8.0",
     "@nuxt/ui": "^4.13.0",
+    "@tanstack/charts": "^1.5.0",
     "nuxt": "^4.6.3",
     "tailwindcss": "^4.3.3",
     "typescript": "^6.0.3",
     "vitest": "^5.1.1",
     "vue-tsc": "^3.3.13",
     "wrangler": "^4.169.0"
-  }
+  },
+  "packageManager": "pnpm@12.15.0"
 }
