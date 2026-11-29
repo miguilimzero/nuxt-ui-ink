@@ -46,7 +46,7 @@ the Inter font. Use the same set in your own components with `i-solar-…-bold`.
 | `shadow-lift` | A hovered card that links somewhere. |
 | `shadow-pop`, `shadow-dialog` | Menus and popovers; dialogs. |
 | `rounded-card`, `rounded-dialog` | 10px and 14px, between Nuxt UI's steps. |
-| `btn-ink` | A gradient button with a beveled edge: `<UButton class="btn-ink" />`. |
+| `btn-ink` | The primary button's gradient and beveled edge, for other elements. |
 | `hero-glow`, `dot-grid` | Backdrops for a hero. |
 | `scrollbar-none`, `scrollbar-thin` | Scrolling rows and panels. |
 

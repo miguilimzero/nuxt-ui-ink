@@ -15,7 +15,7 @@ export const CATALOG: CatalogGroup[] = [
   {
     label: 'Elements',
     items: [
-      { slug: 'button', name: 'Button', note: 'The primary button is a dark chip. The neutral outline button is white and drawn by its shadow. Each size is 4px shorter than Nuxt UI\'s.' },
+      { slug: 'button', name: 'Button', note: 'The primary button has a top-down gradient and a beveled edge. The neutral outline button is white and drawn by its shadow. Each size is 4px shorter than Nuxt UI\'s.' },
       { slug: 'badge', name: 'Badge', note: 'A small rounded rectangle, not a pill. Neutral badges are a quiet tint.' },
       { slug: 'avatar', name: 'Avatar' },
       { slug: 'chip', name: 'Chip' },

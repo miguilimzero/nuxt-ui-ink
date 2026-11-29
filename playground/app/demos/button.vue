@@ -24,7 +24,6 @@ const sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const
       <UButton loading label="Loading" />
       <UButton disabled label="Disabled" />
       <UButton label="Next" trailing-icon="i-solar-arrow-right-linear" />
-      <UButton class="btn-ink" label="btn-ink" />
       <UFieldGroup>
         <UButton color="neutral" variant="outline" label="Left" />
         <UButton color="neutral" variant="outline" label="Middle" />

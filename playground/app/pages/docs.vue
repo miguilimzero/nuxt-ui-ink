@@ -74,7 +74,7 @@ const sections = [
         </h2>
         <ul class="mt-4 space-y-3 text-sm text-default">
           <li><span class="font-medium text-highlighted">Surfaces have no border.</span> A card, a field or a menu is drawn by a half-pixel line and a small shadow.</li>
-          <li><span class="font-medium text-highlighted">The primary color is ink.</span> One blue accent is Nuxt UI's <code class="font-mono">secondary</code> and <code class="font-mono">info</code>.</li>
+          <li><span class="font-medium text-highlighted">The primary color is ink.</span> The primary button has a soft gradient and a beveled edge. One blue accent is Nuxt UI's <code class="font-mono">secondary</code> and <code class="font-mono">info</code>.</li>
           <li><span class="font-medium text-highlighted">Controls are smaller.</span> Buttons are 20, 24, 28, 32 and 36px high from <code class="font-mono">xs</code> to <code class="font-mono">xl</code>, four less than Nuxt UI's, with 13px text at <code class="font-mono">md</code>.</li>
           <li><span class="font-medium text-highlighted">Corners are 6 to 14px.</span> Buttons 6, fields 7, menu rows 8, cards 10, menus 12, dialogs 14.</li>
           <li><span class="font-medium text-highlighted">A focused field darkens its edge.</span> Keyboard focus on buttons and toggles is a blue ring.</li>
