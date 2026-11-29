@@ -533,6 +533,19 @@ export default defineAppConfig({
       }
     },
 
+    // The line between two panels, which Nuxt UI leaves invisible
+    splitter: {
+      slots: {
+        handle: 'after:absolute after:bg-(--ink-stroke) after:transition-colors hover:after:bg-edge focus-visible:outline-focus'
+      },
+      variants: {
+        orientation: {
+          horizontal: { handle: 'after:inset-y-0 after:left-1/2 after:w-px' },
+          vertical: { handle: 'after:inset-x-0 after:top-1/2 after:h-px' }
+        }
+      }
+    },
+
     /* ── Navigation ───────────────────────────────────────────────────────────────────────────────────────── */
 
     // Pill tabs as a segmented control: a raised knob on a tinted track, 28px high at the default size
