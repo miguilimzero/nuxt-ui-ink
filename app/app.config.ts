@@ -47,7 +47,8 @@ const fieldIcons = [
 /** A field that opens a menu: its rows follow */
 const pickerSizes = {
   md: { ...fieldSizes.md, item: small, itemLeadingIcon: 'size-4 my-0.5', itemTrailingIcon: 'size-4 my-0.5' },
-  lg: fieldSizes.lg
+  // The field's text is 13px at this size too, so its rows are
+  lg: { ...fieldSizes.lg, item: small, itemLeadingIcon: 'size-4 my-0.5', itemTrailingIcon: 'size-4 my-0.5' }
 }
 
 /** A menu row at the default size */
@@ -459,10 +460,11 @@ export default defineAppConfig({
       }
     },
 
+    // The knob keeps Nuxt UI's ring in the slider's color: it covers the end of the filled track under it
     slider: {
       slots: {
         track: 'bg-(--ink-track)',
-        thumb: 'bg-white ring-0 shadow-knob'
+        thumb: 'shadow-knob'
       }
     },
 
@@ -594,6 +596,13 @@ export default defineAppConfig({
         { disabled: false, active: false, variant: 'pill', class: { link: 'hover:before:bg-elevated' } },
         { disabled: false, variant: 'pill', highlight: false, active: false, orientation: 'horizontal', class: { link: 'data-[state=open]:before:bg-elevated' } }
       ]
+    },
+
+    // A page number is the same square as the arrow and the ellipsis beside it
+    pagination: {
+      slots: {
+        label: 'min-w-4 leading-4'
+      }
     },
 
     stepper: {
