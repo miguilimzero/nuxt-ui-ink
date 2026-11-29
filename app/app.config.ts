@@ -168,8 +168,8 @@ export default defineAppConfig({
         }
       },
       compoundVariants: [
-        // A dark chip
-        { color: 'primary', variant: 'solid', class: 'hover:bg-primary/90 active:bg-primary/90' },
+        // A gradient with a beveled edge
+        { color: 'primary', variant: 'solid', class: 'btn-ink' },
         // White, drawn by its shadow
         { color: 'neutral', variant: 'outline', class: 'bg-default text-highlighted ring-0 shadow-card hover:bg-default hover:shadow-card-hover active:bg-default focus-visible:ring-0' },
         { color: 'neutral', variant: 'soft', class: 'bg-elevated text-highlighted hover:bg-accented active:bg-accented' },
