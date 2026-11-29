@@ -1,17 +1,7 @@
 <script setup lang="ts">
-import { CalendarDate } from '@internationalized/date'
-
 useSeoMeta({ title: '' })
 
 const install = 'npm install nuxt-ui-ink'
-const config = `export default defineNuxtConfig({
-  extends: ['nuxt-ui-ink'],
-  css: ['~/assets/css/main.css']
-})`
-const styles = `@import "tailwindcss";
-@import "@nuxt/ui";
-@import "nuxt-ui-ink/theme.css";`
-
 const copied = ref(false)
 async function copyInstall() {
   await navigator.clipboard.writeText(install)
@@ -21,15 +11,13 @@ async function copyInstall() {
   }, 1500)
 }
 
-// What the demo cards hold
+const keep = ref(true)
 const notify = reactive({ digest: true, weekly: false, night: true })
-const members = [
-  { name: 'Mara Lindqvist', description: 'mara@acme.com', role: 'Owner' },
-  { name: 'Jonas Weber', description: 'jonas@acme.com', role: 'Editor' },
-  { name: 'Priya Raman', description: 'priya@acme.com', role: 'Viewer' }
-]
-const roles = ['Owner', 'Editor', 'Viewer']
-const memberRoles = ref(members.map(member => member.role))
+const rows = [
+  { key: 'digest', label: 'Daily digest', description: 'Every morning' },
+  { key: 'weekly', label: 'Weekly report', description: 'Every Monday' },
+  { key: 'night', label: 'Hold at night', description: 'Pushes wait until morning' }
+] as const
 const orders = [
   { order: '#4821', customer: 'Ana Lima', status: 'Paid', amount: '$529.00' },
   { order: '#4820', customer: 'Bo Chen', status: 'Pending', amount: '$639.00' },
@@ -37,106 +25,74 @@ const orders = [
   { order: '#4818', customer: 'Dee Park', status: 'Paid', amount: '$799.00' }
 ]
 const statusColor = { Paid: 'success', Pending: 'warning', Refunded: 'neutral' } as const
-const keep = ref(true)
 const page = ref(1)
-const plan = ref('team')
-const plans = [
-  { label: 'Starter', value: 'starter', description: 'One project, community support' },
-  { label: 'Team', value: 'team', description: 'Ten projects, shared billing' },
-  { label: 'Business', value: 'business', description: 'Unlimited projects, SSO' }
-]
-const date = shallowRef(new CalendarDate(2026, 11, 28))
-const period = ref('week')
-const usage = [
-  { label: 'Requests', value: 62, detail: '31,000 of 50,000' },
-  { label: 'Storage', value: 38, detail: '3.8 of 10 GB' },
-  { label: 'Seats', value: 80, detail: '8 of 10' }
-]
-const commands = [
-  { id: 'go', label: 'Go to', items: [{ label: 'Dashboard', icon: 'i-solar-home-2-bold', kbds: ['G', 'D'] }, { label: 'Orders', icon: 'i-solar-bill-list-bold', kbds: ['G', 'O'] }, { label: 'Settings', icon: 'i-solar-settings-bold', kbds: ['G', 'S'] }] },
-  { id: 'do', label: 'Actions', items: [{ label: 'New order', icon: 'i-solar-add-bold' }, { label: 'Invite a member', icon: 'i-solar-user-plus-bold' }] }
-]
-const activity = [
-  { date: '10:42', title: 'Order #4821 paid', description: 'Ana Lima, $529.00', icon: 'i-solar-check-bold' },
-  { date: '10:15', title: 'Refund issued', description: 'Order #4819, $469.00', icon: 'i-solar-undo-left-round-bold' },
-  { date: '09:30', title: 'Jonas joined the team', description: 'Invited by Mara', icon: 'i-solar-user-plus-bold' }
-]
-const tags = ref(['design', 'billing'])
-const message = ref('')
 const menu = [
   [{ label: 'Rename', icon: 'i-solar-pen-new-square-bold' }, { label: 'Duplicate', icon: 'i-solar-copy-bold', kbds: ['meta', 'D'] }],
   [{ label: 'Delete', icon: 'i-solar-trash-bin-trash-bold', color: 'error' as const }]
 ]
-const points = [
-  { title: 'Drawn by shadow', description: 'Cards, fields and menus have no border. A half-pixel line and a small shadow give them their edge.', icon: 'i-solar-layers-bold' },
-  { title: 'Monochrome', description: 'The primary color is ink. One blue accent is kept for the few places that need it.', icon: 'i-solar-palette-bold' },
-  { title: 'Light and dark', description: 'Both modes are set by hand, value by value.', icon: 'i-solar-moon-bold' },
-  { title: 'Still Nuxt UI', description: 'No new components. Sizes keep their names and get a little smaller. Your own app.config still overrides anything.', icon: 'i-solar-box-bold' }
+const plan = ref('team')
+const plans = [
+  { label: 'Starter', value: 'starter', description: 'One project' },
+  { label: 'Team', value: 'team', description: 'Ten projects, shared billing' },
+  { label: 'Business', value: 'business', description: 'Unlimited projects, SSO' }
 ]
+const period = ref('month')
+const members = [
+  { name: 'Mara Lindqvist', description: 'mara@acme.com', role: 'Owner' },
+  { name: 'Jonas Weber', description: 'jonas@acme.com', role: 'Editor' },
+  { name: 'Priya Raman', description: 'priya@acme.com', role: 'Viewer' }
+]
+const roles = ref(members.map(member => member.role))
+const tags = ref(['design', 'billing'])
+const message = ref('')
 </script>
 
 <template>
   <div>
-    <section class="relative overflow-hidden border-b border-stroke">
-      <div class="hero-glow pointer-events-none absolute inset-0" />
-      <div class="dot-grid pointer-events-none absolute inset-0" />
-      <UContainer class="relative py-16 text-center sm:py-24">
-        <UBadge
+    <UContainer class="pt-14 pb-10 text-center sm:pt-20">
+      <h1 class="mx-auto max-w-2xl text-4xl font-semibold tracking-tight text-balance text-highlighted sm:text-5xl">
+        {{ TAGLINE }}
+      </h1>
+      <p class="mx-auto mt-4 max-w-xl text-lg text-pretty text-muted">
+        {{ DESCRIPTION }}
+      </p>
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <UButton
+          to="/docs"
+          size="xl"
+          label="Install"
+        />
+        <UButton
+          to="/components"
+          size="xl"
           color="neutral"
           variant="outline"
-          label="For Nuxt UI 4"
-          class="mb-5"
+          label="Components"
         />
-        <h1 class="mx-auto max-w-2xl text-4xl font-semibold tracking-tight text-balance text-highlighted sm:text-6xl">
-          A monochrome theme for Nuxt UI
-        </h1>
-        <p class="mx-auto mt-5 max-w-xl text-lg text-pretty text-muted">
-          A Nuxt layer that changes how Nuxt UI's components look: colors, shadows, corners and sizes, in light and dark.
-        </p>
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <button
-            type="button"
-            class="inline-flex h-10 items-center gap-3 rounded-lg bg-default ps-4 pe-3 font-mono text-sm text-highlighted shadow-card transition-shadow hover:shadow-card-hover"
-            :aria-label="`Copy: ${install}`"
-            @click="copyInstall"
-          >
-            <span><span class="text-dimmed select-none">$ </span>{{ install }}</span>
-            <UIcon
-              :name="copied ? 'i-solar-check-bold' : 'i-solar-copy-bold'"
-              class="size-4 text-muted"
-            />
-          </button>
-          <UButton
-            to="/components"
-            size="xl"
-            label="See the components"
-            trailing-icon="i-solar-arrow-right-linear"
+        <button
+          type="button"
+          class="inline-flex h-9 items-center gap-3 rounded-md ps-3 pe-2.5 font-mono text-[13px] text-toned transition-colors hover:bg-elevated hover:text-highlighted"
+          :aria-label="`Copy: ${install}`"
+          @click="copyInstall"
+        >
+          {{ install }}
+          <UIcon
+            :name="copied ? 'i-solar-check-bold' : 'i-solar-copy-bold'"
+            class="size-4"
           />
-        </div>
-      </UContainer>
-    </section>
+        </button>
+      </div>
+    </UContainer>
 
-    <UContainer class="pt-10 sm:pt-14">
+    <UContainer>
       <CompareSlider class="mx-auto max-w-5xl" />
     </UContainer>
 
-    <UContainer class="py-10 sm:py-14">
-      <div class="mb-6">
-        <h2 class="text-2xl font-semibold text-highlighted">
-          Built from ordinary components
-        </h2>
-        <p class="mt-2 text-muted">
-          Each card below is plain Nuxt UI markup. Everything works: type, toggle, open the menus.
-        </p>
-      </div>
-      <div class="gap-4 space-y-4 md:columns-2 xl:columns-3 [&>*]:break-inside-avoid">
-        <!-- Sign in -->
+    <UContainer class="py-12 sm:py-16">
+      <div class="grid items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
         <UCard>
           <p class="font-medium text-highlighted">
             Sign in
-          </p>
-          <p class="mt-1 text-sm text-muted">
-            Use your work email.
           </p>
           <div class="mt-4 space-y-3">
             <UFormField label="Email">
@@ -175,33 +131,6 @@ const points = [
           </div>
         </UCard>
 
-        <!-- Notifications -->
-        <UCard :ui="{ body: 'p-0 sm:p-0 divide-y divide-stroke' }">
-          <div
-            v-for="row in ([
-              { key: 'digest', label: 'Daily digest', description: 'What needs you, every morning' },
-              { key: 'weekly', label: 'Weekly report', description: 'Usage and spend, every Monday' },
-              { key: 'night', label: 'Hold at night', description: 'Pushes wait until morning' }
-            ] as const)"
-            :key="row.key"
-            class="flex items-center justify-between gap-4 px-4 py-3 sm:px-5"
-          >
-            <div>
-              <p class="text-sm font-medium text-highlighted">
-                {{ row.label }}
-              </p>
-              <p class="text-sm text-muted">
-                {{ row.description }}
-              </p>
-            </div>
-            <USwitch
-              v-model="notify[row.key]"
-              :aria-label="row.label"
-            />
-          </div>
-        </UCard>
-
-        <!-- Orders -->
         <UCard :ui="{ body: 'p-0 sm:p-0' }">
           <template #header>
             <div class="flex items-center justify-between">
@@ -255,7 +184,52 @@ const points = [
           </template>
         </UCard>
 
-        <!-- Team -->
+        <UCard>
+          <div class="flex items-center justify-between">
+            <p class="font-medium text-highlighted">
+              Plan
+            </p>
+            <UTabs
+              v-model="period"
+              :items="[{ label: 'Monthly', value: 'month' }, { label: 'Yearly', value: 'year' }]"
+              :content="false"
+              size="xs"
+            />
+          </div>
+          <URadioGroup
+            v-model="plan"
+            :items="plans"
+            variant="card"
+            class="mt-4"
+          />
+          <UButton
+            label="Change plan"
+            class="mt-4"
+            block
+          />
+        </UCard>
+
+        <UCard :ui="{ body: 'p-0 sm:p-0 divide-y divide-stroke' }">
+          <div
+            v-for="row in rows"
+            :key="row.key"
+            class="flex items-center justify-between gap-4 px-4 py-3 sm:px-5"
+          >
+            <div>
+              <p class="text-sm font-medium text-highlighted">
+                {{ row.label }}
+              </p>
+              <p class="text-sm text-muted">
+                {{ row.description }}
+              </p>
+            </div>
+            <USwitch
+              v-model="notify[row.key]"
+              :aria-label="row.label"
+            />
+          </div>
+        </UCard>
+
         <UCard>
           <div class="flex items-center justify-between">
             <p class="font-medium text-highlighted">
@@ -281,8 +255,8 @@ const points = [
                 :avatar="{ alt: member.name }"
               />
               <USelect
-                v-model="memberRoles[index]"
-                :items="roles"
+                v-model="roles[index]"
+                :items="['Owner', 'Editor', 'Viewer']"
                 size="sm"
                 class="w-24"
               />
@@ -290,93 +264,6 @@ const points = [
           </div>
         </UCard>
 
-        <!-- Command palette -->
-        <UCard :ui="{ body: 'p-0 sm:p-0' }">
-          <UCommandPalette
-            :groups="commands"
-            placeholder="Type a command…"
-            :autofocus="false"
-          />
-        </UCard>
-
-        <!-- Plan -->
-        <UCard>
-          <div class="flex items-center justify-between">
-            <p class="font-medium text-highlighted">
-              Plan
-            </p>
-            <UTabs
-              v-model="period"
-              :items="[{ label: 'Monthly', value: 'week' }, { label: 'Yearly', value: 'year' }]"
-              :content="false"
-              size="xs"
-            />
-          </div>
-          <URadioGroup
-            v-model="plan"
-            :items="plans"
-            variant="card"
-            class="mt-4"
-          />
-          <UButton
-            label="Change plan"
-            class="mt-4"
-            block
-          />
-        </UCard>
-
-        <!-- Usage -->
-        <UCard>
-          <p class="font-medium text-highlighted">
-            Usage this month
-          </p>
-          <div class="mt-4 space-y-4">
-            <div
-              v-for="item in usage"
-              :key="item.label"
-            >
-              <div class="mb-1.5 flex justify-between text-sm">
-                <span class="text-highlighted">{{ item.label }}</span>
-                <span class="text-muted tabular-nums">{{ item.detail }}</span>
-              </div>
-              <UProgress
-                :model-value="item.value"
-                size="sm"
-                :color="item.value >= 80 ? 'warning' : 'primary'"
-              />
-            </div>
-          </div>
-          <UAlert
-            color="warning"
-            variant="subtle"
-            icon="i-solar-danger-triangle-bold"
-            title="Two seats left"
-            description="Add seats before inviting more people."
-            class="mt-4"
-          />
-        </UCard>
-
-        <!-- Calendar -->
-        <UCard>
-          <UCalendar
-            v-model="date"
-            class="mx-auto"
-          />
-        </UCard>
-
-        <!-- Activity -->
-        <UCard>
-          <p class="mb-4 font-medium text-highlighted">
-            Activity
-          </p>
-          <UTimeline
-            :items="activity"
-            :default-value="0"
-            size="xs"
-          />
-        </UCard>
-
-        <!-- Compose -->
         <UCard>
           <p class="font-medium text-highlighted">
             New post
@@ -393,113 +280,16 @@ const points = [
               placeholder="Add a tag"
               class="w-full"
             />
-            <div class="flex items-center justify-between">
-              <div class="flex gap-1">
-                <UTooltip text="Attach a file">
-                  <UButton
-                    color="neutral"
-                    variant="ghost"
-                    icon="i-solar-paperclip-bold"
-                    aria-label="Attach a file"
-                  />
-                </UTooltip>
-                <UTooltip text="Add an image">
-                  <UButton
-                    color="neutral"
-                    variant="ghost"
-                    icon="i-solar-gallery-bold"
-                    aria-label="Add an image"
-                  />
-                </UTooltip>
-              </div>
-              <div class="flex gap-2">
-                <UButton
-                  color="neutral"
-                  variant="outline"
-                  label="Save draft"
-                />
-                <UButton label="Publish" />
-              </div>
+            <div class="flex justify-end gap-2">
+              <UButton
+                color="neutral"
+                variant="outline"
+                label="Save draft"
+              />
+              <UButton label="Publish" />
             </div>
           </div>
         </UCard>
-      </div>
-    </UContainer>
-
-    <section class="border-y border-stroke bg-default">
-      <UContainer class="grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
-        <div
-          v-for="point in points"
-          :key="point.title"
-        >
-          <UIcon
-            :name="point.icon"
-            class="size-5 text-highlighted"
-          />
-          <p class="mt-3 font-medium text-highlighted">
-            {{ point.title }}
-          </p>
-          <p class="mt-1 text-sm text-pretty text-muted">
-            {{ point.description }}
-          </p>
-        </div>
-      </UContainer>
-    </section>
-
-    <UContainer
-      id="customize"
-      class="scroll-mt-20 py-12 sm:py-16"
-    >
-      <h2 class="text-2xl font-semibold text-highlighted">
-        Customize
-      </h2>
-      <p class="mt-2 mb-8 max-w-xl text-muted">
-        The accent, the corners and the page color are variables. Try them here, then copy the lines into your project.
-      </p>
-      <ThemeLab />
-    </UContainer>
-
-    <UContainer class="border-t border-stroke py-12 sm:py-16">
-      <div class="mx-auto max-w-2xl">
-        <h2 class="text-2xl font-semibold text-highlighted">
-          Install
-        </h2>
-        <p class="mt-2 text-muted">
-          You need a Nuxt 4 project. The layer brings Nuxt UI with it.
-        </p>
-        <div class="mt-6 space-y-4">
-          <CodeBlock
-            label="Terminal"
-            :code="install"
-          />
-          <CodeBlock
-            label="nuxt.config.ts"
-            :code="config"
-          />
-          <CodeBlock
-            label="app/assets/css/main.css"
-            :code="styles"
-          />
-        </div>
-        <div class="mt-6 flex gap-3">
-          <UButton
-            to="/components"
-            label="See the components"
-          />
-          <UButton
-            to="/tokens"
-            color="neutral"
-            variant="outline"
-            label="Tokens"
-          />
-          <UButton
-            to="https://github.com/miguilimzero/nuxt-ui-ink#readme"
-            target="_blank"
-            color="neutral"
-            variant="outline"
-            label="Read the README"
-          />
-        </div>
       </div>
     </UContainer>
   </div>

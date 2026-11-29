@@ -1,18 +1,18 @@
 <script setup lang="ts">
-// The same screen twice, as pictures: without the theme underneath, with it on top, cut at the handle
+// The same screen twice, as pictures: stock Nuxt UI underneath, the theme on top, cut at the handle
 const split = ref(50)
 </script>
 
 <template>
   <figure>
-    <div class="relative aspect-[1200/640] overflow-hidden rounded-card bg-default shadow-card select-none">
+    <div class="relative aspect-[1200/590] overflow-hidden rounded-card bg-default shadow-card select-none">
       <img
         v-for="mode in (['light', 'dark'] as const)"
         :key="`stock-${mode}`"
         :src="`/compare/stock-${mode}.webp`"
         alt="A screen of forms, lists and a calendar in Nuxt UI's default look"
         width="1200"
-        height="640"
+        height="590"
         class="absolute inset-0 size-full"
         :class="mode === 'light' ? 'dark:hidden' : 'hidden dark:block'"
       >
@@ -22,7 +22,7 @@ const split = ref(50)
         :src="`/compare/ink-${mode}.webp`"
         alt="The same screen with the theme"
         width="1200"
-        height="640"
+        height="590"
         class="absolute inset-0 size-full"
         :class="mode === 'light' ? 'dark:hidden' : 'hidden dark:block'"
         :style="{ clipPath: `inset(0 0 0 ${split}%)` }"
@@ -49,8 +49,5 @@ const split = ref(50)
         class="absolute inset-0 size-full cursor-ew-resize opacity-0"
       >
     </div>
-    <figcaption class="mt-3 text-center text-sm text-muted">
-      The same components and markup. Drag to compare.
-    </figcaption>
   </figure>
 </template>

@@ -44,12 +44,12 @@ const lines = [
 </script>
 
 <template>
-  <UContainer class="py-10">
+  <div>
     <h1 class="text-3xl font-semibold text-highlighted">
       Tokens
     </h1>
     <p class="mt-2 max-w-xl text-muted">
-      The classes the theme adds or changes. Each is a CSS variable in <code class="font-mono text-sm text-default">theme.css</code>, so you can set it after the import.
+      Classes the theme adds or changes. Each is a CSS variable in <code class="font-mono text-sm text-default">theme.css</code>.
     </p>
 
     <div class="mt-10 space-y-12">
@@ -206,5 +206,5 @@ const lines = [
         </div>
       </section>
     </div>
-  </UContainer>
+  </div>
 </template>

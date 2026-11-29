@@ -131,14 +131,6 @@ const on = ref(true)
             class="sm:col-span-2"
           />
         </div>
-        <UAlert
-          color="info"
-          variant="subtle"
-          icon="i-solar-info-circle-bold"
-          title="The whole site follows"
-          description="What you pick here applies to every page until you reload."
-          class="mt-4"
-        />
       </UCard>
       <template v-if="changed">
         <CodeBlock
@@ -152,12 +144,6 @@ const on = ref(true)
           :code="config"
         />
       </template>
-      <p
-        v-else
-        class="text-sm text-muted"
-      >
-        Change something and the lines to copy show up here.
-      </p>
     </div>
   </div>
 </template>
