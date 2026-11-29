@@ -130,7 +130,7 @@ useSeoMeta({
       <UFooter>
         <template #left>
           <p class="text-sm text-muted">
-            MIT licensed.
+            MIT licensed. Icons: Solar by 480 Design, CC BY 4.0.
           </p>
         </template>
         <template #right>

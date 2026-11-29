@@ -20,7 +20,7 @@ const color = ref('#1d93d2')
 const stars = ref(3)
 const toggled = ref(true)
 const align = ref('left')
-const listed = fruits.map(label => ({ label, icon: 'i-hugeicons-apple-01' }))
+const listed = fruits.map(label => ({ label, icon: 'i-solar-leaf-bold' }))
 const options = [
   { label: 'Wi-Fi 6E', value: 'wifi', description: 'Tri-band wireless' },
   { label: '2.5G Ethernet', value: 'lan', description: 'Two ports' },
@@ -44,7 +44,7 @@ const plans = [
     />
     <UInput
       placeholder="Search…"
-      icon="i-hugeicons-search-01"
+      icon="i-solar-magnifier-linear"
       class="w-44"
     />
     <UInput
@@ -189,12 +189,12 @@ const plans = [
     </div>
     <UToggle
       v-model="toggled"
-      icon="i-hugeicons-text-bold"
+      icon="i-solar-text-bold-bold"
       aria-label="Bold"
     />
     <UToggleGroup
       v-model="align"
-      :items="[{ value: 'left', icon: 'i-hugeicons-text-align-left' }, { value: 'center', icon: 'i-hugeicons-text-align-center' }, { value: 'right', icon: 'i-hugeicons-text-align-right' }]"
+      :items="[{ value: 'left', icon: 'i-solar-align-left-linear' }, { value: 'center', icon: 'i-solar-align-horizontal-center-linear' }, { value: 'right', icon: 'i-solar-align-right-linear' }]"
     />
   </Demo>
 
@@ -275,7 +275,7 @@ const plans = [
       <UAuthForm
         title="Sign in"
         description="Enter your details to continue."
-        icon="i-hugeicons-user"
+        icon="i-solar-user-bold"
         :fields="[{ name: 'email', type: 'email', label: 'Email', placeholder: 'you@example.com' }, { name: 'password', type: 'password', label: 'Password' }, { name: 'remember', type: 'checkbox', label: 'Remember me' }]"
         :providers="[{ label: 'Continue with GitHub', icon: 'i-simple-icons-github', color: 'neutral', variant: 'outline' }]"
       />

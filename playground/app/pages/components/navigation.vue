@@ -1,14 +1,14 @@
 <script setup lang="ts">
 const tabs = [
-  { label: 'Overview', icon: 'i-hugeicons-home-01', content: 'Overview content.' },
-  { label: 'Prices', icon: 'i-hugeicons-chart-line-data-01', content: 'Prices content.' },
-  { label: 'Specs', icon: 'i-hugeicons-cpu', content: 'Specs content.' }
+  { label: 'Overview', icon: 'i-solar-home-2-bold', content: 'Overview content.' },
+  { label: 'Prices', icon: 'i-solar-chart-2-bold', content: 'Prices content.' },
+  { label: 'Specs', icon: 'i-solar-cpu-bold', content: 'Specs content.' }
 ]
 const crumbs = [{ label: 'Home', to: '/' }, { label: 'Mini PCs', to: '/' }, { label: 'SER8' }]
 const menu = [
-  { label: 'Mini PCs', icon: 'i-hugeicons-computer', active: true, children: [{ label: 'By price', description: 'Cheapest first', icon: 'i-hugeicons-dollar-01' }, { label: 'By processor', description: 'Fastest first', icon: 'i-hugeicons-cpu' }] },
-  { label: 'NAS', icon: 'i-hugeicons-hard-drive', badge: '12' },
-  { label: 'Guides', icon: 'i-hugeicons-book-open-01' },
+  { label: 'Mini PCs', icon: 'i-solar-monitor-bold', active: true, children: [{ label: 'By price', description: 'Cheapest first', icon: 'i-solar-dollar-bold' }, { label: 'By processor', description: 'Fastest first', icon: 'i-solar-cpu-bold' }] },
+  { label: 'NAS', icon: 'i-solar-ssd-square-bold', badge: '12' },
+  { label: 'Guides', icon: 'i-solar-book-bold' },
   { label: 'Disabled', disabled: true }
 ]
 const page = ref(3)
@@ -83,7 +83,7 @@ const tab = ref('0')
   <Demo title="Footer · Banner">
     <UBanner
       title="Black Friday prices are being tracked."
-      icon="i-hugeicons-discount-tag-02"
+      icon="i-solar-sale-bold"
       class="w-full rounded-lg"
     />
     <UBanner

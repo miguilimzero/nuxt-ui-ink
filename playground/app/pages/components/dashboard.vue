@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const links = [
-  [{ label: 'Home', icon: 'i-hugeicons-home-01', active: true }, { label: 'Inbox', icon: 'i-hugeicons-inbox', badge: '4' }, { label: 'Customers', icon: 'i-hugeicons-user-group' }, { label: 'Settings', icon: 'i-hugeicons-settings-01', children: [{ label: 'General' }, { label: 'Members' }] }],
-  [{ label: 'Help', icon: 'i-hugeicons-help-circle' }]
+  [{ label: 'Home', icon: 'i-solar-home-2-bold', active: true }, { label: 'Inbox', icon: 'i-solar-inbox-bold', badge: '4' }, { label: 'Customers', icon: 'i-solar-users-group-rounded-bold' }, { label: 'Settings', icon: 'i-solar-settings-bold', children: [{ label: 'General' }, { label: 'Members' }] }],
+  [{ label: 'Help', icon: 'i-solar-question-circle-bold' }]
 ]
 const stats = [{ label: 'Revenue', value: '$12,480' }, { label: 'Orders', value: '318' }, { label: 'Customers', value: '1,204' }]
 const rows = [
@@ -46,7 +46,7 @@ const rows = [
         <UDashboardNavbar title="Home">
           <template #right>
             <UButton
-              icon="i-hugeicons-add-01"
+              icon="i-solar-add-bold"
               label="New"
             />
           </template>
@@ -64,7 +64,7 @@ const rows = [
               color="neutral"
               variant="outline"
               size="sm"
-              icon="i-hugeicons-filter"
+              icon="i-solar-filter-bold"
               label="Filter"
             />
           </template>

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 const features = [
-  { title: 'Read every three hours', description: 'Prices come from each store, on a schedule.', icon: 'i-hugeicons-clock-01' },
-  { title: 'Price history', description: 'See what a model cost last month.', icon: 'i-hugeicons-chart-line-data-01' },
-  { title: 'No accounts', description: 'Open the page and look.', icon: 'i-hugeicons-user' }
+  { title: 'Read every three hours', description: 'Prices come from each store, on a schedule.', icon: 'i-solar-clock-circle-bold' },
+  { title: 'Price history', description: 'See what a model cost last month.', icon: 'i-solar-chart-2-bold' },
+  { title: 'No accounts', description: 'Open the page and look.', icon: 'i-solar-user-bold' }
 ]
 const plans = [
   { title: 'Free', description: 'For looking around.', price: '$0', features: ['Every store', 'Price history'], button: { label: 'Start', color: 'neutral' as const, variant: 'outline' as const } },
@@ -34,7 +34,7 @@ const posts = [
     title="Page header"
     description="A title, a line under it and links."
     headline="Docs"
-    :links="[{ label: 'Edit', color: 'neutral', variant: 'outline', icon: 'i-hugeicons-pencil-edit-01' }]"
+    :links="[{ label: 'Edit', color: 'neutral', variant: 'outline', icon: 'i-solar-pen-new-square-bold' }]"
   />
 
   <Demo title="PageCard">
@@ -42,7 +42,7 @@ const posts = [
       v-for="variant in (['outline', 'soft', 'subtle', 'ghost', 'solid'] as const)"
       :key="variant"
       :variant="variant"
-      icon="i-hugeicons-cpu"
+      icon="i-solar-cpu-bold"
       :title="variant"
       description="A card that links somewhere."
       to="/components/blocks"

@@ -1,13 +1,13 @@
 <script setup lang="ts">
 const toast = useToast()
 const items = [
-  [{ label: 'Profile', icon: 'i-hugeicons-user', kbds: ['meta', 'P'] }, { label: 'Settings', icon: 'i-hugeicons-settings-01' }],
-  [{ label: 'Team', icon: 'i-hugeicons-user-group', children: [{ label: 'Invite' }, { label: 'Members' }] }],
-  [{ label: 'Sign out', icon: 'i-hugeicons-logout-01', color: 'error' as const }]
+  [{ label: 'Profile', icon: 'i-solar-user-bold', kbds: ['meta', 'P'] }, { label: 'Settings', icon: 'i-solar-settings-bold' }],
+  [{ label: 'Team', icon: 'i-solar-users-group-rounded-bold', children: [{ label: 'Invite' }, { label: 'Members' }] }],
+  [{ label: 'Sign out', icon: 'i-solar-logout-2-bold', color: 'error' as const }]
 ]
 const opened = ['modal', 'slideover', 'drawer', 'dropdown', 'popover', 'select', 'toast', 'command', 'tooltip', 'context', 'navigation']
 function notify() {
-  toast.add({ title: 'Saved', description: 'Your changes are stored.', icon: 'i-hugeicons-checkmark-circle-02', color: 'success' })
+  toast.add({ title: 'Saved', description: 'Your changes are stored.', icon: 'i-solar-check-circle-bold', color: 'success' })
 }
 </script>
 
@@ -59,7 +59,7 @@ function notify() {
         color="neutral"
         variant="outline"
         label="Dropdown"
-        trailing-icon="i-hugeicons-arrow-down-01"
+        trailing-icon="i-solar-alt-arrow-down-linear"
       />
     </UDropdownMenu>
     <UPopover>

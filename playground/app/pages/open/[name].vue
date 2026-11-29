@@ -4,9 +4,9 @@ const overlay = String(useRoute().params.name)
 const is = (wanted: string) => overlay === wanted
 const toast = useToast()
 const items = [
-  [{ label: 'Signed in as', type: 'label' as const }, { label: 'Profile', icon: 'i-hugeicons-user', kbds: ['meta', 'P'] }, { label: 'Settings', icon: 'i-hugeicons-settings-01' }],
-  [{ label: 'Team', icon: 'i-hugeicons-user-group', children: [{ label: 'Invite' }, { label: 'Members' }] }, { label: 'Show sidebar', type: 'checkbox' as const, checked: true }],
-  [{ label: 'Sign out', icon: 'i-hugeicons-logout-01', color: 'error' as const }]
+  [{ label: 'Signed in as', type: 'label' as const }, { label: 'Profile', icon: 'i-solar-user-bold', kbds: ['meta', 'P'] }, { label: 'Settings', icon: 'i-solar-settings-bold' }],
+  [{ label: 'Team', icon: 'i-solar-users-group-rounded-bold', children: [{ label: 'Invite' }, { label: 'Members' }] }, { label: 'Show sidebar', type: 'checkbox' as const, checked: true }],
+  [{ label: 'Sign out', icon: 'i-solar-logout-2-bold', color: 'error' as const }]
 ]
 const drawer = ref(false)
 onMounted(() => {
@@ -14,18 +14,18 @@ onMounted(() => {
 })
 const fruits = ['Apple', 'Banana', 'Cherry', 'Grape']
 const groups = [
-  { id: 'pages', label: 'Pages', items: [{ label: 'Mini PCs', icon: 'i-hugeicons-computer', kbds: ['G', 'M'] }, { label: 'NAS', icon: 'i-hugeicons-hard-drive' }, { label: 'Guides', icon: 'i-hugeicons-book-open-01', description: 'Buying advice' }] },
-  { id: 'actions', label: 'Actions', items: [{ label: 'Toggle theme', icon: 'i-hugeicons-moon-02' }, { label: 'Contact', icon: 'i-hugeicons-mail-01' }] }
+  { id: 'pages', label: 'Pages', items: [{ label: 'Mini PCs', icon: 'i-solar-monitor-bold', kbds: ['G', 'M'] }, { label: 'NAS', icon: 'i-solar-ssd-square-bold' }, { label: 'Guides', icon: 'i-solar-book-bold', description: 'Buying advice' }] },
+  { id: 'actions', label: 'Actions', items: [{ label: 'Toggle theme', icon: 'i-solar-moon-bold' }, { label: 'Contact', icon: 'i-solar-letter-bold' }] }
 ]
 const menu = [
-  { label: 'Mini PCs', value: 'minis', icon: 'i-hugeicons-computer', children: [{ label: 'By price', description: 'Cheapest first', icon: 'i-hugeicons-dollar-01' }, { label: 'By processor', description: 'Fastest first', icon: 'i-hugeicons-cpu' }, { label: 'By brand', description: 'Every maker we follow', icon: 'i-hugeicons-tag-01' }] },
-  { label: 'NAS', icon: 'i-hugeicons-hard-drive' }
+  { label: 'Mini PCs', value: 'minis', icon: 'i-solar-monitor-bold', children: [{ label: 'By price', description: 'Cheapest first', icon: 'i-solar-dollar-bold' }, { label: 'By processor', description: 'Fastest first', icon: 'i-solar-cpu-bold' }, { label: 'By brand', description: 'Every maker we follow', icon: 'i-solar-tag-bold' }] },
+  { label: 'NAS', icon: 'i-solar-ssd-square-bold' }
 ]
 onMounted(() => {
   if (overlay === 'toast') {
-    toast.add({ title: 'Saved', description: 'Your changes are stored.', icon: 'i-hugeicons-checkmark-circle-02', color: 'success', duration: 0 })
+    toast.add({ title: 'Saved', description: 'Your changes are stored.', icon: 'i-solar-check-circle-bold', color: 'success', duration: 0 })
     toast.add({ title: 'Price alert', description: 'SER8 dropped to $529.', duration: 0, actions: [{ label: 'View', color: 'neutral', variant: 'outline' }] })
-    toast.add({ title: 'Could not save', description: 'The server did not answer.', icon: 'i-hugeicons-cancel-circle', color: 'error', duration: 0 })
+    toast.add({ title: 'Could not save', description: 'The server did not answer.', icon: 'i-solar-close-circle-bold', color: 'error', duration: 0 })
   }
 })
 </script>
@@ -117,7 +117,7 @@ onMounted(() => {
         color="neutral"
         variant="outline"
         label="Account"
-        trailing-icon="i-hugeicons-arrow-down-01"
+        trailing-icon="i-solar-alt-arrow-down-linear"
       />
     </UDropdownMenu>
 

@@ -12,19 +12,19 @@ const faq = [
   { label: 'Can I get alerts?', content: 'Not yet.' }
 ]
 const events = [
-  { date: 'Nov 12', title: 'Listed', description: 'First seen at $599.', icon: 'i-hugeicons-add-01' },
-  { date: 'Nov 20', title: 'Price drop', description: 'Down to $549.', icon: 'i-hugeicons-arrow-down-02' },
-  { date: 'Nov 27', title: 'Lowest price', description: '$529, the lowest so far.', icon: 'i-hugeicons-tick-02' }
+  { date: 'Nov 12', title: 'Listed', description: 'First seen at $599.', icon: 'i-solar-add-bold' },
+  { date: 'Nov 20', title: 'Price drop', description: 'Down to $549.', icon: 'i-solar-arrow-down-linear' },
+  { date: 'Nov 27', title: 'Lowest price', description: '$529, the lowest so far.', icon: 'i-solar-check-bold' }
 ]
 const tree = [
-  { label: 'app', defaultExpanded: true, children: [{ label: 'app.config.ts', icon: 'i-hugeicons-file-01' }, { label: 'pages', children: [{ label: 'index.vue', icon: 'i-hugeicons-file-01' }] }] },
-  { label: 'theme.css', icon: 'i-hugeicons-file-01' },
-  { label: 'nuxt.config.ts', icon: 'i-hugeicons-file-01' }
+  { label: 'app', defaultExpanded: true, children: [{ label: 'app.config.ts', icon: 'i-solar-file-bold' }, { label: 'pages', children: [{ label: 'index.vue', icon: 'i-solar-file-bold' }] }] },
+  { label: 'theme.css', icon: 'i-solar-file-bold' },
+  { label: 'nuxt.config.ts', icon: 'i-solar-file-bold' }
 ]
 const steps = [
-  { title: 'Address', description: 'Where it ships', icon: 'i-hugeicons-home-01' },
-  { title: 'Payment', description: 'How you pay', icon: 'i-hugeicons-credit-card' },
-  { title: 'Review', description: 'Check the order', icon: 'i-hugeicons-tick-02' }
+  { title: 'Address', description: 'Where it ships', icon: 'i-solar-home-2-bold' },
+  { title: 'Payment', description: 'How you pay', icon: 'i-solar-card-bold' },
+  { title: 'Review', description: 'Check the order', icon: 'i-solar-check-bold' }
 ]
 const split = [
   { label: 'Stores', value: 62, color: 'primary' as const },

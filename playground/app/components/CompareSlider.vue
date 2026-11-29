@@ -33,7 +33,7 @@ const split = ref(50)
       >
         <span class="absolute top-1/2 left-1/2 grid size-8 -translate-1/2 place-items-center rounded-full bg-default text-toned shadow-pop">
           <UIcon
-            name="i-hugeicons-arrow-horizontal"
+            name="i-solar-sort-horizontal-linear"
             class="size-4"
           />
         </span>

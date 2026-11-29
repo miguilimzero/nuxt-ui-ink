@@ -19,7 +19,7 @@ async function copy() {
         color="neutral"
         variant="ghost"
         size="xs"
-        :icon="copied ? 'i-hugeicons-tick-02' : 'i-hugeicons-copy-01'"
+        :icon="copied ? 'i-solar-check-bold' : 'i-solar-copy-bold'"
         :label="copied ? 'Copied' : 'Copy'"
         @click="copy"
       />

@@ -73,7 +73,7 @@ const on = ref(true)
         color="neutral"
         variant="outline"
         size="sm"
-        icon="i-hugeicons-refresh"
+        icon="i-solar-restart-bold"
         label="Reset"
         @click="reset"
       />
@@ -134,7 +134,7 @@ const on = ref(true)
         <UAlert
           color="info"
           variant="subtle"
-          icon="i-hugeicons-information-circle"
+          icon="i-solar-info-circle-bold"
           title="The whole site follows"
           description="What you pick here applies to every page until you reload."
           class="mt-4"

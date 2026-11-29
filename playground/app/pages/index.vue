@@ -53,25 +53,25 @@ const usage = [
   { label: 'Seats', value: 80, detail: '8 of 10' }
 ]
 const commands = [
-  { id: 'go', label: 'Go to', items: [{ label: 'Dashboard', icon: 'i-hugeicons-home-01', kbds: ['G', 'D'] }, { label: 'Orders', icon: 'i-hugeicons-invoice-01', kbds: ['G', 'O'] }, { label: 'Settings', icon: 'i-hugeicons-settings-01', kbds: ['G', 'S'] }] },
-  { id: 'do', label: 'Actions', items: [{ label: 'New order', icon: 'i-hugeicons-add-01' }, { label: 'Invite a member', icon: 'i-hugeicons-user-add-01' }] }
+  { id: 'go', label: 'Go to', items: [{ label: 'Dashboard', icon: 'i-solar-home-2-bold', kbds: ['G', 'D'] }, { label: 'Orders', icon: 'i-solar-bill-list-bold', kbds: ['G', 'O'] }, { label: 'Settings', icon: 'i-solar-settings-bold', kbds: ['G', 'S'] }] },
+  { id: 'do', label: 'Actions', items: [{ label: 'New order', icon: 'i-solar-add-bold' }, { label: 'Invite a member', icon: 'i-solar-user-plus-bold' }] }
 ]
 const activity = [
-  { date: '10:42', title: 'Order #4821 paid', description: 'Ana Lima, $529.00', icon: 'i-hugeicons-tick-02' },
-  { date: '10:15', title: 'Refund issued', description: 'Order #4819, $469.00', icon: 'i-hugeicons-arrow-turn-backward' },
-  { date: '09:30', title: 'Jonas joined the team', description: 'Invited by Mara', icon: 'i-hugeicons-user-add-01' }
+  { date: '10:42', title: 'Order #4821 paid', description: 'Ana Lima, $529.00', icon: 'i-solar-check-bold' },
+  { date: '10:15', title: 'Refund issued', description: 'Order #4819, $469.00', icon: 'i-solar-undo-left-round-bold' },
+  { date: '09:30', title: 'Jonas joined the team', description: 'Invited by Mara', icon: 'i-solar-user-plus-bold' }
 ]
 const tags = ref(['design', 'billing'])
 const message = ref('')
 const menu = [
-  [{ label: 'Rename', icon: 'i-hugeicons-pencil-edit-01' }, { label: 'Duplicate', icon: 'i-hugeicons-copy-01', kbds: ['meta', 'D'] }],
-  [{ label: 'Delete', icon: 'i-hugeicons-delete-02', color: 'error' as const }]
+  [{ label: 'Rename', icon: 'i-solar-pen-new-square-bold' }, { label: 'Duplicate', icon: 'i-solar-copy-bold', kbds: ['meta', 'D'] }],
+  [{ label: 'Delete', icon: 'i-solar-trash-bin-trash-bold', color: 'error' as const }]
 ]
 const points = [
-  { title: 'Drawn by shadow', description: 'Cards, fields and menus have no border. A half-pixel line and a small shadow give them their edge.', icon: 'i-hugeicons-layers-01' },
-  { title: 'Monochrome', description: 'The primary color is ink. One blue accent is kept for the few places that need it.', icon: 'i-hugeicons-paint-board' },
-  { title: 'Light and dark', description: 'Both modes are set by hand, value by value.', icon: 'i-hugeicons-moon-02' },
-  { title: 'Still Nuxt UI', description: 'No new components. Sizes keep their names and get a little smaller. Your own app.config still overrides anything.', icon: 'i-hugeicons-package' }
+  { title: 'Drawn by shadow', description: 'Cards, fields and menus have no border. A half-pixel line and a small shadow give them their edge.', icon: 'i-solar-layers-bold' },
+  { title: 'Monochrome', description: 'The primary color is ink. One blue accent is kept for the few places that need it.', icon: 'i-solar-palette-bold' },
+  { title: 'Light and dark', description: 'Both modes are set by hand, value by value.', icon: 'i-solar-moon-bold' },
+  { title: 'Still Nuxt UI', description: 'No new components. Sizes keep their names and get a little smaller. Your own app.config still overrides anything.', icon: 'i-solar-box-bold' }
 ]
 </script>
 
@@ -102,7 +102,7 @@ const points = [
           >
             <span><span class="text-dimmed select-none">$ </span>{{ install }}</span>
             <UIcon
-              :name="copied ? 'i-hugeicons-tick-02' : 'i-hugeicons-copy-01'"
+              :name="copied ? 'i-solar-check-bold' : 'i-solar-copy-bold'"
               class="size-4 text-muted"
             />
           </button>
@@ -110,7 +110,7 @@ const points = [
             to="/components"
             size="xl"
             label="See the components"
-            trailing-icon="i-hugeicons-arrow-right-02"
+            trailing-icon="i-solar-arrow-right-linear"
           />
         </div>
       </UContainer>
@@ -142,7 +142,7 @@ const points = [
             <UFormField label="Email">
               <UInput
                 placeholder="you@acme.com"
-                icon="i-hugeicons-mail-01"
+                icon="i-solar-letter-bold"
                 class="w-full"
               />
             </UFormField>
@@ -213,7 +213,7 @@ const points = [
                   color="neutral"
                   variant="ghost"
                   size="sm"
-                  icon="i-hugeicons-more-horizontal"
+                  icon="i-solar-menu-dots-bold"
                   aria-label="More"
                 />
               </UDropdownMenu>
@@ -265,7 +265,7 @@ const points = [
               color="neutral"
               variant="outline"
               size="sm"
-              icon="i-hugeicons-user-add-01"
+              icon="i-solar-user-plus-bold"
               label="Invite"
             />
           </div>
@@ -349,7 +349,7 @@ const points = [
           <UAlert
             color="warning"
             variant="subtle"
-            icon="i-hugeicons-alert-02"
+            icon="i-solar-danger-triangle-bold"
             title="Two seats left"
             description="Add seats before inviting more people."
             class="mt-4"
@@ -399,7 +399,7 @@ const points = [
                   <UButton
                     color="neutral"
                     variant="ghost"
-                    icon="i-hugeicons-attachment-01"
+                    icon="i-solar-paperclip-bold"
                     aria-label="Attach a file"
                   />
                 </UTooltip>
@@ -407,7 +407,7 @@ const points = [
                   <UButton
                     color="neutral"
                     variant="ghost"
-                    icon="i-hugeicons-image-01"
+                    icon="i-solar-gallery-bold"
                     aria-label="Add an image"
                   />
                 </UTooltip>

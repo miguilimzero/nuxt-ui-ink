@@ -40,7 +40,7 @@ const carousel = ['One', 'Two', 'Three', 'Four']
       v-for="size in (['xs', 'sm', 'md', 'lg', 'xl'] as const)"
       :key="size"
       :size="size"
-      icon="i-hugeicons-add-01"
+      icon="i-solar-add-bold"
       :label="size"
     />
     <UButton
@@ -54,7 +54,7 @@ const carousel = ['One', 'Two', 'Three', 'Four']
     <UButton
       color="neutral"
       variant="outline"
-      icon="i-hugeicons-settings-01"
+      icon="i-solar-settings-bold"
       square
     />
     <UFieldGroup>
@@ -104,7 +104,7 @@ const carousel = ['One', 'Two', 'Three', 'Four']
       <UButton
         color="neutral"
         variant="outline"
-        icon="i-hugeicons-notification-01"
+        icon="i-solar-bell-bold"
       />
     </UChip>
     <div class="flex items-center gap-1">
@@ -127,7 +127,7 @@ const carousel = ['One', 'Two', 'Three', 'Four']
       alt="Ana Lima"
       size="lg"
     />
-    <UAvatar icon="i-hugeicons-user" />
+    <UAvatar icon="i-solar-user-bold" />
     <UAvatarGroup>
       <UAvatar alt="Ana Lima" />
       <UAvatar alt="Bo Chen" />
@@ -170,7 +170,7 @@ const carousel = ['One', 'Two', 'Three', 'Four']
       :key="variant"
       :variant="variant"
       color="neutral"
-      icon="i-hugeicons-information-circle"
+      icon="i-solar-info-circle-bold"
       :title="`Neutral ${variant}`"
       description="Prices are read every three hours."
       class="w-72"
@@ -180,7 +180,7 @@ const carousel = ['One', 'Two', 'Three', 'Four']
       :key="color"
       :color="color"
       variant="subtle"
-      icon="i-hugeicons-alert-02"
+      icon="i-solar-danger-triangle-bold"
       :title="color"
       description="Something the reader should know."
       class="w-72"
@@ -209,7 +209,7 @@ const carousel = ['One', 'Two', 'Three', 'Four']
       v-for="variant in (['outline', 'soft', 'subtle', 'naked'] as const)"
       :key="variant"
       :variant="variant"
-      icon="i-hugeicons-inbox"
+      icon="i-solar-inbox-bold"
       :title="`Nothing here (${variant})`"
       description="New messages show up in this list."
       :actions="[{ label: 'Refresh', color: 'neutral', variant: 'outline' }]"
@@ -237,7 +237,7 @@ const carousel = ['One', 'Two', 'Three', 'Four']
         color="neutral"
         variant="outline"
         label="Details"
-        trailing-icon="i-hugeicons-arrow-down-01"
+        trailing-icon="i-solar-alt-arrow-down-linear"
         block
       />
       <template #content>
