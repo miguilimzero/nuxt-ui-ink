@@ -1,10 +1,9 @@
 # nuxt-ui-ink
 
-A theme for [Nuxt UI](https://ui.nuxt.com) 4, as a Nuxt layer. Monochrome, with one blue accent, in light and dark.
+A monochrome theme for Nuxt UI.
 
-Surfaces have no border: a card, a field or a menu is drawn by a half-pixel line and a small shadow. The primary
-button is a dark chip. A focused field darkens its edge instead of growing a ring. Controls are a little smaller
-than Nuxt UI's.
+A Nuxt layer that changes how [Nuxt UI](https://ui.nuxt.com)'s components look: colors, shadows, corners and sizes,
+in light and dark. [See it](https://nuxt-ui-ink.miguilim.workers.dev).
 
 ## Install
 
@@ -102,8 +101,9 @@ pnpm preview    # the production build, in the Workers runtime
 pnpm deploy     # build and publish the showcase to Cloudflare Workers
 ```
 
-The playground is also the showcase site: a landing page, the components in groups under `/components`, and a page
-per overlay where it is already open (`/open/modal`, `/open/toast`, `/open/dropdown` and so on).
+The playground is also the showcase site. Each component has a demo in `playground/app/demos` and an entry in
+`playground/app/utils/catalog.ts`, which the sidebar, the search and the component pages are built from. Overlays
+also have a page where they are already open (`/open/modal`, `/open/toast`, `/open/dropdown` and so on).
 
 `pnpm test` checks every component, slot and variant name in the overrides against the themes Nuxt UI generates, so a
 renamed slot in a new Nuxt UI version fails the test instead of silently styling nothing.

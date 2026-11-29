@@ -1,7 +1,7 @@
 {
   "name": "nuxt-ui-ink",
   "version": "0.3.0",
-  "description": "A monochrome theme for Nuxt UI, as a Nuxt layer.",
+  "description": "A monochrome theme for Nuxt UI.",
   "type": "module",
   "license": "MIT",
   "author": "miguilim",
