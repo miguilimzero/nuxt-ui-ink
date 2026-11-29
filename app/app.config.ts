@@ -55,6 +55,15 @@ const pickerSizes = {
 // A 16px icon beside a 20px line sits in its middle
 const rowSizes = { md: { label: 'text-xs', item: small, itemLeadingIcon: 'size-4 my-0.5', itemTrailingIcon: 'size-4 my-0.5' } }
 
+/** The heading over a group of rows: small and quiet, in every menu and list */
+const groupLabel = 'font-medium text-muted'
+
+/** Rows of a list that is not a menu, at the sizes whose text Nuxt UI sets in 14px */
+const listSizes = {
+  md: { item: small, itemLeadingIcon: 'size-4 my-0.5', itemTrailingIcon: 'size-4 my-0.5' },
+  lg: { item: small, itemLeadingIcon: 'size-4 my-0.5', itemTrailingIcon: 'size-4 my-0.5' }
+}
+
 /** The ring around what the keyboard is on */
 const ring = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus'
 const everyColor = ['primary', 'secondary', 'success', 'info', 'warning', 'error', 'neutral'] as const
@@ -323,7 +332,7 @@ export default defineAppConfig({
       variants: {
         variant: { outline: field, soft: fieldSoft, subtle: fieldSubtle }
       },
-      compoundVariants: [focus, ...fieldText]
+      compoundVariants: [focus]
     },
 
     inputTags: {
@@ -365,6 +374,7 @@ export default defineAppConfig({
         base: fieldBase,
         content: pop,
         item: row,
+        label: groupLabel,
         separator: line,
         tagsItem: tag
       },
@@ -372,7 +382,7 @@ export default defineAppConfig({
         size: pickerSizes,
         variant: { outline: field, soft: fieldSoft, subtle: fieldSubtle }
       },
-      compoundVariants: [focusWithin, ...fieldText, ...fieldIcons]
+      compoundVariants: [focus, focusWithin, ...fieldText, ...fieldIcons]
     },
 
     select: {
@@ -380,6 +390,7 @@ export default defineAppConfig({
         base: fieldBase,
         content: pop,
         item: row,
+        label: groupLabel,
         separator: line
       },
       variants: {
@@ -394,6 +405,7 @@ export default defineAppConfig({
         base: fieldBase,
         content: pop,
         item: row,
+        label: groupLabel,
         separator: line,
         input: 'border-stroke'
       },
@@ -409,8 +421,12 @@ export default defineAppConfig({
         base: `rounded-[4.5px] bg-default ring-edge ${ring}`
       },
       variants: {
+        size: {
+          md: { wrapper: small },
+          lg: { wrapper: small }
+        },
         variant: {
-          card: { root: 'rounded-card bg-default border-stroke shadow-card' }
+          card: { root: 'rounded-card bg-default border-transparent shadow-card' }
         }
       },
       compoundVariants: [
@@ -434,8 +450,12 @@ export default defineAppConfig({
         base: `bg-default ring-edge ${ring}`
       },
       variants: {
+        size: {
+          md: { legend: small, item: small },
+          lg: { legend: small, item: small }
+        },
         variant: {
-          card: { item: 'rounded-card bg-default border-stroke shadow-card' },
+          card: { item: 'rounded-card bg-default border-transparent shadow-card' },
           table: { item: 'bg-default border-stroke' }
         }
       },
@@ -453,6 +473,7 @@ export default defineAppConfig({
       variants: {
         size: {
           md: {
+            wrapper: small,
             base: 'w-8',
             thumb: 'group-active/switch:w-4.5 data-[state=checked]:translate-x-3 data-[state=checked]:group-active/switch:translate-x-2.5 data-[state=checked]:rtl:-translate-x-3 data-[state=checked]:rtl:group-active/switch:-translate-x-2.5'
           }
@@ -468,6 +489,16 @@ export default defineAppConfig({
       }
     },
 
+    // The label and the lines around a field, in the field's text size
+    formField: {
+      variants: {
+        size: {
+          md: { root: small },
+          lg: { root: small }
+        }
+      }
+    },
+
     fileUpload: {
       slots: {
         base: 'rounded-card border-accented',
@@ -480,7 +511,11 @@ export default defineAppConfig({
         root: `rounded-card bg-default ${surface}`,
         input: 'border-stroke',
         item: row,
+        label: groupLabel,
         separator: line
+      },
+      variants: {
+        size: listSizes
       }
     },
 
@@ -523,6 +558,12 @@ export default defineAppConfig({
     tree: {
       slots: {
         listWithChildren: 'border-stroke'
+      },
+      variants: {
+        size: {
+          md: { link: `px-2.5 py-1.5 ${small} gap-1.5`, linkLeadingIcon: 'size-4', linkTrailingIcon: 'size-4' },
+          lg: { link: `px-3 py-2 ${small} gap-2`, linkLeadingIcon: 'size-4', linkTrailingIcon: 'size-4' }
+        }
       },
       compoundVariants: [
         { selected: false, disabled: false, class: { link: 'hover:before:bg-elevated' } }
@@ -583,7 +624,11 @@ export default defineAppConfig({
       slots: {
         viewport: 'ring-0 shadow-pop rounded-xl',
         separator: line,
-        childLink: 'before:rounded-lg'
+        link: small,
+        linkLeadingIcon: 'size-4',
+        linkTrailingIcon: 'size-4',
+        childLink: `${small} before:rounded-lg`,
+        childLinkIcon: 'size-4 my-0.5'
       },
       variants: {
         active: {
@@ -709,7 +754,14 @@ export default defineAppConfig({
     commandPalette: {
       slots: {
         root: 'divide-stroke',
-        item: row
+        item: row,
+        label: groupLabel
+      },
+      variants: {
+        size: {
+          md: { ...listSizes.md, itemTrailingHighlightedIcon: 'size-4 my-0.5' },
+          lg: { ...listSizes.lg, itemTrailingHighlightedIcon: 'size-4 my-0.5' }
+        }
       }
     },
 
@@ -756,7 +808,7 @@ export default defineAppConfig({
 
     pricingTable: {
       slots: {
-        item: 'rounded-card bg-default border-stroke shadow-card',
+        item: 'rounded-card bg-default border-transparent shadow-card',
         th: 'border-stroke',
         td: 'border-stroke'
       }
@@ -818,7 +870,7 @@ export default defineAppConfig({
     chatAttachment: {
       variants: {
         variant: {
-          card: { root: 'border-stroke shadow-card' }
+          card: { root: 'border-transparent shadow-card' }
         }
       }
     },
